@@ -1,4 +1,3 @@
-// Owns browser-side intent. The existing player still owns media and tuner resources.
 export function createPlaybackHandoff() {
   let current = { phase: 'idle' };
   let activeTicket;
