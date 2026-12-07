@@ -1,4 +1,3 @@
-// A finite specification of what the viewer may observe. Each request is fresh.
 export const requestIds = ['a', 'b'];
 export const initial = { used: 0, owner: null, phase: 'idle' };
 

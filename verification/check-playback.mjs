@@ -10,7 +10,6 @@ function replay(create, trace) {
   for (const action of trace) {
     switch (action.type) {
       case 'watch':
-        // Both IDs can represent different attempts to open the same programme.
         tickets.set(action.id, handoff.begin(action.id));
         break;
       case 'complete':
@@ -66,8 +65,6 @@ function checkHistories(create, maxSteps) {
   return { count, maxSteps, failure };
 }
 
-// Deliberately drop request identity: model a closure that applies an old result
-// to whatever request happens to be current when that result arrives.
 function withoutRequestIdentity() {
   const handoff = createPlaybackHandoff();
   let latestTicket;
@@ -87,6 +84,13 @@ const start = performance.now();
 assert.deepEqual(createPlaybackHandoff().snapshot(), visibleState(initial));
 const conformance = checkModel(createPlaybackHandoff);
 const negativeControl = checkModel(withoutRequestIdentity);
+const [firstWatch, secondWatch, completion] = negativeControl.trace ?? [];
+const caughtStaleCompletion =
+  firstWatch?.type === 'watch' && secondWatch?.type === 'watch' &&
+  completion?.type === 'complete' && completion.id === firstWatch.id &&
+  firstWatch.id !== secondWatch.id && negativeControl.expected.phase === 'opening' &&
+  negativeControl.expected.selection === secondWatch.id &&
+  negativeControl.actual.phase === completion.result && negativeControl.actual.selection === secondWatch.id;
 const histories = conformance.passed ? checkHistories(createPlaybackHandoff, 6) : null;
 const sameSelection = createPlaybackHandoff();
 const oldTicket = sameSelection.begin('same-programme');
@@ -99,7 +103,7 @@ const sameSelectionRetry =
   isDeepStrictEqual(afterOldTicket, { phase: 'opening', selection: 'same-programme' }) &&
   isDeepStrictEqual(afterNewTicket, { phase: 'playing', selection: 'same-programme' });
 
-const passed = conformance.passed && !histories?.failure && !negativeControl.passed && sameSelectionRetry;
+const passed = conformance.passed && !histories?.failure && caughtStaleCompletion && sameSelectionRetry;
 const report = {
   passed,
   scope: `Finite spec with up to ${requestIds.length} distinct Watch attempts, any order of completion, duplicates and Back`,
@@ -122,8 +126,8 @@ const summary = [
     ? `History failure: ${JSON.stringify(histories.failure)}.`
     : histories && `Replayed all ${histories.count} non-empty histories of up to ${histories.maxSteps} steps.`,
   '',
-  negativeControl.passed
-    ? 'The deliberately broken implementation escaped detection.'
+  !caughtStaleCompletion
+    ? 'The negative control did not demonstrate a stale completion taking over a newer request.'
     : `Caught a stale callback after ${negativeControl.trace.map(({ type, id }) => id ? `${type} ${id}` : type).join(' → ')}.`,
   '',
   sameSelectionRetry
