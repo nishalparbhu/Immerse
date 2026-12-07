@@ -4,4 +4,4 @@ A fresh Jellyfin Web frontend built with Effect UI, and a pilot for verification
 
 The first milestone uses synthetic media and a separate Jellyfin test instance. A public installable release follows a clean install on supported Jellyfin versions and a provenance review. The current installation remains the reference deployment.
 
-With Node 24, run `npm ci --ignore-scripts` then `npm run verify`. This checks the browser-side playback handoff against its state model, renders the unthemed Effect UI shell, and generates review evidence in `evidence/`. The [pilot brief](docs/pilot.md) describes the remaining integration work and the workflow comparison.
+With Node 24, run `npm ci --ignore-scripts` then `npm run verify`. Review the results in `evidence/`. See the [pilot brief](docs/pilot.md) for the integration boundary and release criteria.
