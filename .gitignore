@@ -1,0 +1,6 @@
+node_modules/
+evidence/
+.test-data/
+.env
+.env.*
+!.env.example

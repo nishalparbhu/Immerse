@@ -1,0 +1,14 @@
+{
+  "name": "immerse",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "node verification/check-playback.mjs && node verification/check-shell.mjs"
+  },
+  "dependencies": {
+    "effect": "4.2.0"
+  }
+}
