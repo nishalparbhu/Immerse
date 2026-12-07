@@ -1,0 +1,48 @@
+name: Verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Playback contract, Effect UI and review evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run verify
+      - name: Summarize verification and diff
+        if: ${{ !cancelled() }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mkdir -p evidence
+          if test -f evidence/summary.md; then
+            cat evidence/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if test -n "$BASE_SHA" && test -n "$HEAD_SHA"; then
+            git diff --stat "$BASE_SHA...$HEAD_SHA" > evidence/file-changes.txt
+            printf '\n## Changed files\n\n```text\n' >> "$GITHUB_STEP_SUMMARY"
+            cat evidence/file-changes.txt >> "$GITHUB_STEP_SUMMARY"
+            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: verification-evidence
+          path: evidence/
+          retention-days: 14
