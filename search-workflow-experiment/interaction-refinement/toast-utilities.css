@@ -1,0 +1,988 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --color-neutral-200: oklch(92.2% 0 none);
+    --color-neutral-300: oklch(87% 0 none);
+    --color-neutral-600: oklch(43.9% 0 none);
+    --color-neutral-800: oklch(26.9% 0 none);
+    --color-neutral-900: oklch(20.5% 0 none);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --tracking-tight: -0.025em;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+@layer utilities {
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).pointer-events-none {
+    pointer-events: none;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).visible {
+    visibility: visible;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).absolute {
+    position: absolute;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).relative {
+    position: relative;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).inset-0 {
+    inset: 0px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).inset-x-0 {
+    inset-inline: 0px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).-top-1\.5 {
+    top: calc(var(--spacing) * -1.5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).top-0 {
+    top: 0px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).bottom-0 {
+    bottom: 0px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).-left-1\.5 {
+    left: calc(var(--spacing) * -1.5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).z-\[1\] {
+    z-index: 1;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).z-\[calc\(100-var\(--glass-toast-index\,var\(--toast-index\)\)\)\] {
+    z-index: calc(100 - var(--glass-toast-index,var(--toast-index)));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).m-0 {
+    margin: 0px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).-mx-1\.5 {
+    margin-inline: calc(var(--spacing) * -1.5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).-mt-2 {
+    margin-top: calc(var(--spacing) * -2);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).flex {
+    display: flex;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).grid {
+    display: grid;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).hidden {
+    display: none;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).inline {
+    display: inline;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).inline-flex {
+    display: inline-flex;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).size-2\.5 {
+    width: calc(var(--spacing) * 2.5);
+    height: calc(var(--spacing) * 2.5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).size-3 {
+    width: calc(var(--spacing) * 3);
+    height: calc(var(--spacing) * 3);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).size-5 {
+    width: calc(var(--spacing) * 5);
+    height: calc(var(--spacing) * 5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).size-5\.5 {
+    width: calc(var(--spacing) * 5.5);
+    height: calc(var(--spacing) * 5.5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).h-\(--toast-front-height\) {
+    height: var(--toast-front-height);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).h-10 {
+    height: calc(var(--spacing) * 10);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).h-11 {
+    height: calc(var(--spacing) * 11);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).h-12 {
+    height: calc(var(--spacing) * 12);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).h-\[calc\(var\(--glass-toast-open\)\*var\(--toast-height\)\+\(1-var\(--glass-toast-open\)\)\*var\(--toast-front-height\)\)\] {
+    height: calc(var(--glass-toast-open) * var(--toast-height) + (1 - var(--glass-toast-open)) * var(--toast-front-height));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).h-full {
+    height: 100%;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).w-72 {
+    width: calc(var(--spacing) * 72);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).w-\[min\(22\.5rem\,calc\(100vw-2rem\)\)\] {
+    width: min(22.5rem, calc(100vw - 2rem));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).max-w-\[calc\(100vw-1rem\)\] {
+    max-width: calc(100vw - 1rem);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).min-w-0 {
+    min-width: 0px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).flex-1 {
+    flex: 1;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).shrink-0 {
+    flex-shrink: 0;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).origin-bottom {
+    transform-origin: bottom;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).translate-y-2 {
+    --tw-translate-y: calc(var(--spacing) * 2);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[translate\:var\(--toast-swipe-x\,0px\)_calc\(var\(--y\)\+var\(--toast-swipe-y\,0px\)\)\] {
+    translate: var(--toast-swipe-x,0px) calc(var(--y) + var(--toast-swipe-y,0px));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[scale\:calc\(1-\(1-var\(--glass-toast-open\)\)\*var\(--glass-toast-index\,var\(--toast-index\)\)\*0\.05\)\] {
+    scale: calc(1 - (1 - var(--glass-toast-open)) * var(--glass-toast-index,var(--toast-index)) * 0.05);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).cursor-pointer {
+    cursor: pointer;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).resize {
+    resize: both;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).flex-col {
+    flex-direction: column;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).place-items-center {
+    place-items: center;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).items-center {
+    align-items: center;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).justify-center {
+    justify-content: center;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).gap-0\! {
+    gap: 0px !important;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).gap-0\.5 {
+    gap: calc(var(--spacing) * 0.5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).gap-\[inherit\] {
+    gap: inherit;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).overflow-hidden {
+    overflow: hidden;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).overflow-visible {
+    overflow: visible;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).rounded-\[22px\] {
+    border-radius: 22px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).rounded-\[26px\] {
+    border-radius: 26px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).rounded-\[inherit\] {
+    border-radius: inherit;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).border-0 {
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).border-black\/8 {
+    border-color: color-mix(in srgb, #000 8%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-black) 8%, transparent);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).border-black\/10 {
+    border-color: color-mix(in srgb, #000 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-black) 10%, transparent);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).bg-current\/10 {
+    background-color: currentcolor;
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, currentcolor 10%, transparent);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).bg-neutral-900 {
+    background-color: var(--color-neutral-900);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).bg-transparent {
+    background-color: transparent;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).bg-white {
+    background-color: var(--color-white);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).bg-white\/\(--glass-toast-tint\) {
+    background-color: #fff;
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) var(--glass-toast-tint), transparent);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).bg-white\/60 {
+    background-color: color-mix(in srgb, #fff 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 60%, transparent);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).p-0 {
+    padding: 0px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).px-1 {
+    padding-inline: var(--spacing);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).px-2\.5\! {
+    padding-inline: calc(var(--spacing) * 2.5) !important;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).px-3\.5\! {
+    padding-inline: calc(var(--spacing) * 3.5) !important;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).pr-1\.5 {
+    padding-right: calc(var(--spacing) * 1.5);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).pl-4 {
+    padding-left: calc(var(--spacing) * 4);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).text-\[13px\] {
+    font-size: 13px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).text-\[15px\] {
+    font-size: 15px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).whitespace-nowrap {
+    white-space: nowrap;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).text-inherit {
+    color: inherit;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).text-neutral-600 {
+    color: var(--color-neutral-600);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).text-neutral-900 {
+    color: var(--color-neutral-900);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).text-white {
+    color: var(--color-white);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).opacity-0 {
+    opacity: 0%;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).opacity-70 {
+    opacity: 70%;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).opacity-100 {
+    opacity: 100%;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).shadow-\[0_0_0_0\.5px_rgb\(0_0_0\/0\.12\)\,0_2px_6px_rgb\(0_0_0\/0\.12\)\] {
+    --tw-shadow: 0 0 0 0.5px var(--tw-shadow-color, rgb(0 0 0/0.12)), 0 2px 6px var(--tw-shadow-color, rgb(0 0 0/0.12));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).shadow-\[0_10px_30px_rgb\(0_0_0\/0\.1\)\] {
+    --tw-shadow: 0 10px 30px var(--tw-shadow-color, rgb(0 0 0/0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).ring {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).backdrop-blur-\(--glass-toast-blur\) {
+    --tw-backdrop-blur: blur(var(--glass-toast-blur));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).backdrop-saturate-150 {
+    --tw-backdrop-saturate: saturate(150%);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).transition-\[background-color\,scale\,opacity\] {
+    transition-property: background-color,scale,opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).transition-\[background-color\,scale\] {
+    transition-property: background-color,scale;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).transition-\[opacity\,scale\] {
+    transition-property: opacity,scale;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).transition-\[padding\] {
+    transition-property: padding;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).transition-\[translate\] {
+    transition-property: translate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).duration-150 {
+    --tw-duration: 150ms;
+    transition-duration: 150ms;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).ease-out {
+    --tw-ease: var(--ease-out);
+    transition-timing-function: var(--ease-out);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[contain\:layout\] {
+    contain: layout;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).outline-none {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[--glass-toast-after\:max\(0\,var\(--glass-toast-count\,var\(--toast-count\)\)-1-var\(--glass-toast-index\,var\(--toast-index\)\)\)\] {
+    --glass-toast-after: max(0, var(--glass-toast-count,var(--toast-count)) - 1 - var(--glass-toast-index,var(--toast-index)));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[--y\:calc\(-1\*\(var\(--glass-toast-open\)\*\(var\(--glass-toast-stack\,var\(--toast-stack-height\)\)-var\(--glass-toast-offset\,var\(--toast-offset\)\)-var\(--toast-height\,0px\)\+var\(--glass-toast-after\)\*var\(--glass-toast-gap\)\)\+\(1-var\(--glass-toast-open\)\)\*var\(--glass-toast-after\)\*10px\)\)\] {
+    --y: calc(-1 * (var(--glass-toast-open) * (var(--glass-toast-stack,var(--toast-stack-height)) - var(--glass-toast-offset,var(--toast-offset)) - var(--toast-height,0px) + var(--glass-toast-after) * var(--glass-toast-gap)) + (1 - var(--glass-toast-open)) * var(--glass-toast-after) * 10px));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[--y\:calc\(var\(--glass-toast-open\)\*\(var\(--glass-toast-offset\,var\(--toast-offset\)\)\+var\(--glass-toast-index\,var\(--toast-index\)\)\*var\(--glass-toast-gap\)\+var\(--glass-toast-head\)\)\+\(1-var\(--glass-toast-open\)\)\*var\(--glass-toast-index\,var\(--toast-index\)\)\*10px\)\] {
+    --y: calc(var(--glass-toast-open) * (var(--glass-toast-offset,var(--toast-offset)) + var(--glass-toast-index,var(--toast-index)) * var(--glass-toast-gap) + var(--glass-toast-head)) + (1 - var(--glass-toast-open)) * var(--glass-toast-index,var(--toast-index)) * 10px);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[-webkit-tap-highlight-color\:transparent\] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[interpolate-size\:numeric-only\] {
+    interpolate-size: numeric-only;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[transition\:translate_\.45s_cubic-bezier\(\.22\,1\,\.36\,1\)\,scale_\.45s_cubic-bezier\(\.22\,1\,\.36\,1\)\,height_\.45s_cubic-bezier\(\.22\,1\,\.36\,1\)\,opacity_\.25s_ease-out\] {
+    transition: translate .45s cubic-bezier(.22,1,.36,1),scale .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),opacity .25s ease-out;
+  }
+  @media (hover: hover) {
+    .group-hover\/toast\:opacity-100:is(:where(.group\/toast):hover *) {
+      opacity: 100%;
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-focus-visible\/toast\:opacity-100:is(:where(.group\/toast):focus-visible *) {
+    opacity: 100%;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-has-\[\:focus-visible\]\/toast\:opacity-100:is(:where(.group\/toast):has(:is(:focus-visible)) *) {
+    opacity: 100%;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-has-\[\[data-glass-toast\]\[data-glass-tone\=dark\]\]\/toaster\:text-white:is(:where(.group\/toaster):has(:is([data-glass-toast][data-glass-tone=dark])) *) {
+    color: var(--color-white);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-has-\[\[data-glass-toast\]\[data-glass-tone\=light\]\]\/toaster\:text-neutral-900:is(:where(.group\/toaster):has(:is([data-glass-toast][data-glass-tone=light])) *) {
+    color: var(--color-neutral-900);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[ending-style\]\/toast\:invisible\!:is(:where(.group\/toast)[data-ending-style] *) {
+    visibility: hidden !important;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[glass-tone\=dark\]\/glass\:bg-white:is(:where(.group\/glass)[data-glass-tone="dark"] *) {
+    background-color: var(--color-white);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[glass-tone\=dark\]\/glass\:text-neutral-900:is(:where(.group\/glass)[data-glass-tone="dark"] *) {
+    color: var(--color-neutral-900);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[glass-tone\=dark\]\/toast\:bg-neutral-800:is(:where(.group\/toast)[data-glass-tone="dark"] *) {
+    background-color: var(--color-neutral-800);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[glass-tone\=dark\]\/toast\:text-neutral-300:is(:where(.group\/toast)[data-glass-tone="dark"] *) {
+    color: var(--color-neutral-300);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[glass-tone\=dark\]\/toast\:shadow-\[0_0_0_0\.5px_rgb\(255_255_255\/0\.2\)\,0_2px_6px_rgb\(0_0_0\/0\.3\)\]:is(:where(.group\/toast)[data-glass-tone="dark"] *) {
+    --tw-shadow: 0 0 0 0.5px var(--tw-shadow-color, rgb(255 255 255/0.2)), 0 2px 6px var(--tw-shadow-color, rgb(0 0 0/0.3));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[type\=error\]\/toast\:block:is(:where(.group\/toast)[data-type="error"] *) {
+    display: block;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[type\=info\]\/toast\:block:is(:where(.group\/toast)[data-type="info"] *) {
+    display: block;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[type\=loading\]\/toast\:block:is(:where(.group\/toast)[data-type="loading"] *) {
+    display: block;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[type\=success\]\/toast\:block:is(:where(.group\/toast)[data-type="success"] *) {
+    display: block;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-data-\[type\=warning\]\/toast\:block:is(:where(.group\/toast)[data-type="warning"] *) {
+    display: block;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-\[\:not\(\[data-front\]\)\]\/toast\:\[visibility\:var\(--glass-toast-behind\)\]:is(:where(.group\/toast):is(:not([data-front])) *) {
+    visibility: var(--glass-toast-behind);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-\[\:not\(\[data-front\]\)\]\/toast\:opacity-\(--glass-toast-open\):is(:where(.group\/toast):is(:not([data-front])) *) {
+    opacity: var(--glass-toast-open);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).group-\[\:not\(\[data-front\]\)\]\/toast\:\[transition-delay\:calc\(\(1-var\(--glass-toast-open\)\)\*300ms\)\]:is(:where(.group\/toast):is(:not([data-front])) *) {
+    transition-delay: calc((1 - var(--glass-toast-open)) * 300ms);
+  }
+  @media (hover: hover) {
+    .hover\:bg-current\/15:hover {
+      background-color: currentcolor;
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-current\/15:hover {
+        background-color: color-mix(in oklab, currentcolor 15%, transparent);
+      }
+    }
+    .hover\:bg-neutral-800:hover {
+      background-color: var(--color-neutral-800);
+    }
+    .hover\:text-neutral-900:hover {
+      color: var(--color-neutral-900);
+    }
+    .hover\:opacity-100:hover {
+      opacity: 100%;
+    }
+    .group-data-\[glass-tone\=dark\]\/glass\:hover\:bg-neutral-200:is(:where(.group\/glass)[data-glass-tone="dark"] *):hover {
+      background-color: var(--color-neutral-200);
+    }
+    .group-data-\[glass-tone\=dark\]\/toast\:hover\:text-white:is(:where(.group\/toast)[data-glass-tone="dark"] *):hover {
+      color: var(--color-white);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).focus-visible\:ring-2:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).focus-visible\:ring-\[\#3291FF\]:focus-visible {
+    --tw-ring-color: #3291FF;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).focus-visible\:ring-offset-2:focus-visible {
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).focus-visible\:outline-2:focus-visible {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).focus-visible\:outline-offset-2:focus-visible {
+    outline-offset: 2px;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).focus-visible\:outline-\[\#3291FF\]:focus-visible {
+    outline-color: #3291FF;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).active\:scale-\[0\.92\]:active {
+    scale: 0.92;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).active\:scale-\[0\.97\]:active {
+    scale: 0.97;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).disabled\:opacity-40:disabled {
+    opacity: 40%;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[arriving\]\:\[transition\:opacity_\.2s_ease-out_var\(--glass-toast-wait\)\,scale_var\(--glass-toast-time\,\.6s\)_var\(--glass-toast-spring\,linear\(0\,0\.094\,0\.303\,0\.54\,0\.752\,0\.914\,1\.02\,1\.076\,1\.094\,1\.089\,1\.07\,1\.048\,1\.027\,1\.011\,1\,0\.993\,0\.991\,0\.991\,0\.993\,0\.995\,1\)\)_var\(--glass-toast-wait\)\,translate_\.45s_cubic-bezier\(\.22\,1\,\.36\,1\)\,height_\.45s_cubic-bezier\(\.22\,1\,\.36\,1\)\][data-arriving] {
+    transition: opacity .2s ease-out var(--glass-toast-wait),scale var(--glass-toast-time,.6s) var(--glass-toast-spring,linear(0,0.094,0.303,0.54,0.752,0.914,1.02,1.076,1.094,1.089,1.07,1.048,1.027,1.011,1,0.993,0.991,0.991,0.993,0.995,1)) var(--glass-toast-wait),translate .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[ending-style\]\:opacity-0[data-ending-style] {
+    opacity: 0%;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[ending-style\]\:\[transition\:opacity_var\(--glass-toast-leave\,\.15s\)_ease-out\,scale_var\(--glass-toast-leave\,\.15s\)_ease-out\,translate_\.3s_cubic-bezier\(\.32\,\.72\,0\,1\)\][data-ending-style] {
+    transition: opacity var(--glass-toast-leave,.15s) ease-out,scale var(--glass-toast-leave,.15s) ease-out,translate .3s cubic-bezier(.32,.72,0,1);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[front\]\:h-\(--toast-height\)[data-front] {
+    height: var(--toast-height);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[glass-tone\=dark\]\:text-white[data-glass-tone="dark"] {
+    color: var(--color-white);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[glass-tone\=light\]\:text-neutral-900[data-glass-tone="light"] {
+    color: var(--color-neutral-900);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[listed\]\:h-\[calc\(var\(--toast-stack-height\)\+\(var\(--toast-count\)-1\)\*var\(--glass-toast-gap\)\+var\(--glass-toast-head\)\)\][data-listed] {
+    height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * var(--glass-toast-gap) + var(--glass-toast-head));
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[pending\]\:opacity-60[data-pending] {
+    opacity: 60%;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[starting-style\]\:opacity-0[data-starting-style] {
+    opacity: 0%;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[starting-style\]\:\[transition\:none\][data-starting-style] {
+    transition: none;
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[starting-style\]\:data-\[front\]\:\[scale\:var\(--glass-toast-from\,0\.8\)\][data-starting-style][data-front] {
+    scale: var(--glass-toast-from,0.8);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[ending-style\]\:data-\[swipe-direction\=down\]\:\[translate\:0_calc\(var\(--y\)\+100\%\)\][data-ending-style][data-swipe-direction="down"] {
+    translate: 0 calc(var(--y) + 100%);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[ending-style\]\:data-\[swipe-direction\=left\]\:\[translate\:-110\%_var\(--y\)\][data-ending-style][data-swipe-direction="left"] {
+    translate: -110% var(--y);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[ending-style\]\:data-\[swipe-direction\=right\]\:\[translate\:110\%_var\(--y\)\][data-ending-style][data-swipe-direction="right"] {
+    translate: 110% var(--y);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[ending-style\]\:data-\[swipe-direction\=up\]\:\[translate\:0_calc\(var\(--y\)-100\%\)\][data-ending-style][data-swipe-direction="up"] {
+    translate: 0 calc(var(--y) - 100%);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).data-\[swiping\]\:\[transition\:none\][data-swiping] {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-safe\:group-data-\[ending-style\]\/toast\:\[filter\:blur\(var\(--glass-toast-leave-blur\,10px\)\)\]:is(:where(.group\/toast)[data-ending-style] *) {
+      filter: blur(var(--glass-toast-leave-blur,10px));
+    }
+    .motion-safe\:group-data-\[ending-style\]\/toast\:\[transition\:filter_var\(--glass-toast-leave\,\.15s\)_linear\(0\.2\,0\.55\,0\.8\,0\.93\,1\)\]:is(:where(.group\/toast)[data-ending-style] *) {
+      transition: filter var(--glass-toast-leave,.15s) linear(0.2,0.55,0.8,0.93,1);
+    }
+    .motion-safe\:data-\[ending-style\]\:\[scale\:calc\(\(1-\(1-var\(--glass-toast-open\)\)\*var\(--glass-toast-index\,var\(--toast-index\)\)\*0\.05\)\*var\(--glass-toast-leave-scale\,1\.03\)\)\][data-ending-style] {
+      scale: calc((1 - (1 - var(--glass-toast-open)) * var(--glass-toast-index,var(--toast-index)) * 0.05) * var(--glass-toast-leave-scale,1.03));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-reduce\:\[transition-property\:opacity\]\! {
+      transition-property: opacity !important;
+    }
+    .motion-reduce\:transition-none {
+      transition-property: none;
+    }
+    .motion-reduce\:\[transition-delay\:0s\]\! {
+      transition-delay: 0s !important;
+    }
+    .motion-reduce\:active\:scale-100:active {
+      --tw-scale-x: 100%;
+      --tw-scale-y: 100%;
+      --tw-scale-z: 100%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).dark\:border-white\/8:where([data-theme=dark], [data-theme=dark] *) {
+    border-color: color-mix(in srgb, #fff 8%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 8%, transparent);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).dark\:border-white\/15:where([data-theme=dark], [data-theme=dark] *) {
+    border-color: color-mix(in srgb, #fff 15%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).dark\:bg-black\/\(--glass-toast-tint\):where([data-theme=dark], [data-theme=dark] *) {
+    background-color: #000;
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) var(--glass-toast-tint), transparent);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).dark\:bg-white\/10:where([data-theme=dark], [data-theme=dark] *) {
+    background-color: color-mix(in srgb, #fff 10%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).dark\:text-white:where([data-theme=dark], [data-theme=dark] *) {
+    color: var(--color-white);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[\&_svg\]\:size-4 svg {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+  }
+  :where([data-slot="toast-region"], [data-slot="toast-region"] *, [data-slot="popover-trigger"], [data-slot="popover-trigger"] *, [data-slot="popover-content"], [data-slot="popover-content"] *).\[\&_svg\]\:shrink-0 svg {
+    flex-shrink: 0;
+  }
+  @media (hover:none) {
+    .\[\@media\(hover\:none\)\]\:opacity-100 {
+      opacity: 100%;
+    }
+  }
+
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+      --tw-ease: initial;
+      --tw-outline-style: solid;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
+    }
+  }
+}

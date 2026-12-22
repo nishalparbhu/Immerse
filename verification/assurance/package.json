@@ -1,0 +1,20 @@
+{
+  "name": "immerse-assurance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "verify": "npm run verify:guide && npm run verify:playback",
+    "verify:guide": "vitest run",
+    "verify:playback": "node playback-check.mjs"
+  },
+  "devDependencies": {
+    "@tanstack/oracles": "0.0.7",
+    "fast-check": "4.11.0",
+    "spock-cli": "0.16.0",
+    "vitest": "5.1.2"
+  }
+}

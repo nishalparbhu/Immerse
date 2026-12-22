@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/bilalgursen/liquid-glass/tree/d70724586b42ff349881d3a8241c6545422a9d5c/src/components/liquid-glass",
+  "catalogue": "https://liquidglass.onemorethink.dev/docs",
+  "components": {
+    "accordion": "GlassAccordion",
+    "action-button": "GlassActionButton",
+    "badge": "GlassBadge",
+    "button": "GlassButton",
+    "button-group": "GlassButtonGroup",
+    "card": "GlassCard",
+    "checkbox": "Checkbox",
+    "date-reel": "GlassDateReel",
+    "dialog": "GlassDialog",
+    "dropdown-menu": "GlassDropdownMenu",
+    "input": "GlassInput",
+    "menu": "GlassMenu",
+    "popover": "GlassPopover",
+    "search": "GlassSearch",
+    "select": "GlassSelect",
+    "slide-to-confirm": "GlassSlideToConfirm",
+    "slider": "RangeSlider",
+    "sweep": "sweepPage",
+    "switch": "Switch",
+    "tabs": "GlassTabs",
+    "toast": "GlassToaster"
+  },
+  "fallbacks": []
+}

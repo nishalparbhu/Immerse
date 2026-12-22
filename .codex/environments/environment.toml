@@ -1,0 +1,22 @@
+version = 1
+name = "Immerse"
+
+[setup]
+script = "npm ci --ignore-scripts --no-audit --no-fund && npm run build"
+
+[setup.windows]
+script = """
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+npm.cmd run build
+"""
+
+[[actions]]
+name = "Verify edits"
+icon = "test"
+command = "npm run verify"
+
+[[actions]]
+name = "Workflow Lab"
+icon = "run"
+command = "npm run lab"

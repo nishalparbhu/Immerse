@@ -1,0 +1,740 @@
+{
+  "version": 1,
+  "title": "Immerse",
+  "scope": "Includes the tracked shell and the latest local homepage trial. Rendered counts include hidden fixture states. Prism counts mark named JSX call sites. Shared stylesheet changes appear when their source is registered.",
+  "discoverDirectories": [
+    "src/components/"
+  ],
+  "components": [
+    {
+      "id": "immerse-shell",
+      "name": "Immerse shell",
+      "description": "The Effect UI entry point defines the browser title and main heading.",
+      "group": "Tracked app shell",
+      "definition": [
+        {
+          "path": "src/immerse-shell.mjs"
+        }
+      ],
+      "uses": [
+        {
+          "page": "Shell render check",
+          "path": "verification/check-shell.mjs",
+          "mode": "source call sites",
+          "marker": "HtmlServer.renderToHtml(ImmerseShell"
+        }
+      ],
+      "states": [
+        {
+          "name": "Server-rendered heading",
+          "page": "evidence/shell.html"
+        }
+      ],
+      "preview": {
+        "page": "evidence/shell.html",
+        "selector": "main h1",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ]
+      }
+    },
+    {
+      "id": "programme-card",
+      "name": "Programme card",
+      "description": "Opens a programme from a shelf. Shows art, title, availability, and concise metadata.",
+      "group": "Homepage prototype components",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/build.mjs",
+          "from": "function card(h,",
+          "to": "function cardShelf(h,"
+        }
+      ],
+      "uses": [
+        {
+          "page": "Spotlight",
+          "path": "homepage-mobbin-trial/reviewed/spotlight.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"card\""
+        },
+        {
+          "page": "Signal",
+          "path": "homepage-mobbin-trial/reviewed/signal.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"card\""
+        },
+        {
+          "page": "Atlas",
+          "path": "homepage-mobbin-trial/reviewed/atlas.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"card\""
+        }
+      ],
+      "states": [
+        {
+          "name": "Title and availability",
+          "image": "homepage-mobbin-trial/evidence/reviewed-atlas-desktop.png",
+          "page": "homepage-mobbin-trial/reviewed/atlas.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/atlas.html",
+            "selector": ".card",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        },
+        {
+          "name": "Long title with missing art",
+          "image": "homepage-mobbin-trial/evidence/reviewed-atlas-long-title.png",
+          "page": "homepage-mobbin-trial/reviewed/atlas.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/atlas.html",
+            "selector": ".card[data-open=\"letters\"]",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/reviewed/atlas.html",
+        "selector": ".card",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ],
+        "height": 280
+      }
+    },
+    {
+      "id": "programme-art",
+      "name": "Programme artwork",
+      "description": "Renders media artwork, or a labelled fallback when art is absent.",
+      "group": "Homepage prototype components",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/build.mjs",
+          "from": "function artwork(",
+          "to": "function title("
+        }
+      ],
+      "uses": [
+        {
+          "page": "Spotlight",
+          "path": "homepage-mobbin-trial/reviewed/spotlight.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"art\""
+        },
+        {
+          "page": "Signal",
+          "path": "homepage-mobbin-trial/reviewed/signal.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"art\""
+        },
+        {
+          "page": "Atlas",
+          "path": "homepage-mobbin-trial/reviewed/atlas.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"art\""
+        },
+        {
+          "page": "Spotlight",
+          "path": "homepage-mobbin-trial/reviewed/spotlight.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"art unavailable\""
+        },
+        {
+          "page": "Signal",
+          "path": "homepage-mobbin-trial/reviewed/signal.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"art unavailable\""
+        },
+        {
+          "page": "Atlas",
+          "path": "homepage-mobbin-trial/reviewed/atlas.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"art unavailable\""
+        }
+      ],
+      "states": [
+        {
+          "name": "Artwork in context",
+          "image": "homepage-mobbin-trial/evidence/reviewed-atlas-desktop.png",
+          "page": "homepage-mobbin-trial/reviewed/atlas.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/atlas.html",
+            "selector": ".card .art",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        },
+        {
+          "name": "Missing artwork",
+          "image": "homepage-mobbin-trial/evidence/reviewed-atlas-long-title.png",
+          "page": "homepage-mobbin-trial/reviewed/atlas.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/atlas.html",
+            "selector": ".card .art.unavailable",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/reviewed/atlas.html",
+        "selector": ".card .art",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ],
+        "height": 240
+      }
+    },
+    {
+      "id": "live-audio",
+      "name": "Live audio filters",
+      "description": "Narrows available live programmes by audio language and marks the selected option.",
+      "group": "Homepage prototype components",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/build.mjs",
+          "from": "function languageBar(",
+          "to": "function brand("
+        }
+      ],
+      "uses": [
+        {
+          "page": "Spotlight",
+          "path": "homepage-mobbin-trial/reviewed/spotlight.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"filter\""
+        },
+        {
+          "page": "Signal",
+          "path": "homepage-mobbin-trial/reviewed/signal.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"filter\""
+        },
+        {
+          "page": "Atlas",
+          "path": "homepage-mobbin-trial/reviewed/atlas.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"filter\""
+        }
+      ],
+      "states": [
+        {
+          "name": "Default language filters",
+          "image": "homepage-mobbin-trial/evidence/reviewed-signal-desktop.png",
+          "page": "homepage-mobbin-trial/reviewed/signal.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/signal.html",
+            "selector": ".filter",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        },
+        {
+          "name": "Hindi selected",
+          "image": "homepage-mobbin-trial/evidence/reviewed-signal-remote-filtered.png",
+          "page": "homepage-mobbin-trial/reviewed/signal.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/signal.html",
+            "selector": ".filter",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ],
+            "activate": ".filter [data-language=\"Hindi\"]"
+          }
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/reviewed/signal.html",
+        "selector": ".filter",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ]
+      }
+    },
+    {
+      "id": "programme-details",
+      "name": "Programme details",
+      "description": "Reveals the full synopsis and permitted actions for a selected title.",
+      "group": "Homepage prototype components",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/build.mjs",
+          "from": "function detail(",
+          "to": "function spotlight("
+        }
+      ],
+      "uses": [
+        {
+          "page": "Spotlight",
+          "path": "homepage-mobbin-trial/reviewed/spotlight.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"details-panel\""
+        },
+        {
+          "page": "Signal",
+          "path": "homepage-mobbin-trial/reviewed/signal.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"details-panel\""
+        },
+        {
+          "page": "Atlas",
+          "path": "homepage-mobbin-trial/reviewed/atlas.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"details-panel\""
+        }
+      ],
+      "states": [
+        {
+          "name": "A selected live programme",
+          "image": "homepage-mobbin-trial/evidence/reviewed-spotlight-remote-decision.png",
+          "page": "homepage-mobbin-trial/reviewed/spotlight.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/spotlight.html",
+            "selector": "[data-detail=\"bulletin\"]",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        },
+        {
+          "name": "Catch-up expired",
+          "image": "homepage-mobbin-trial/evidence/reviewed-atlas-expired.png",
+          "page": "homepage-mobbin-trial/reviewed/atlas.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/atlas.html",
+            "selector": "[data-detail=\"coast-replay\"]",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/reviewed/spotlight.html",
+        "selector": "[data-detail=\"bulletin\"]",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ],
+        "height": 350
+      }
+    },
+    {
+      "id": "playback-actions",
+      "name": "Playback actions",
+      "description": "Joins live playback, restarts a programme, or opens on-demand playback where supported.",
+      "group": "Homepage prototype components",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/build.mjs",
+          "from": "function actions(",
+          "to": "function detail("
+        }
+      ],
+      "uses": [
+        {
+          "page": "Spotlight",
+          "path": "homepage-mobbin-trial/reviewed/spotlight.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"actions\""
+        },
+        {
+          "page": "Signal",
+          "path": "homepage-mobbin-trial/reviewed/signal.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"actions\""
+        },
+        {
+          "page": "Atlas",
+          "path": "homepage-mobbin-trial/reviewed/atlas.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"actions\""
+        }
+      ],
+      "states": [
+        {
+          "name": "Live and From start",
+          "image": "homepage-mobbin-trial/evidence/reviewed-spotlight-remote-decision.png",
+          "page": "homepage-mobbin-trial/reviewed/spotlight.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/spotlight.html",
+            "selector": "[data-detail=\"bulletin\"] .actions",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        },
+        {
+          "name": "Replay unavailable",
+          "image": "homepage-mobbin-trial/evidence/reviewed-spotlight-expired.png",
+          "page": "homepage-mobbin-trial/reviewed/spotlight.html"
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/reviewed/spotlight.html",
+        "selector": "[data-detail=\"bulletin\"] .actions",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ]
+      }
+    },
+    {
+      "id": "channel-row",
+      "name": "Live channel row",
+      "description": "Names the station and programme. Moving focus updates Signal’s adjacent preview.",
+      "group": "Homepage prototype components",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/build.mjs",
+          "from": "function channelRow(",
+          "to": "function broadcast("
+        }
+      ],
+      "uses": [
+        {
+          "page": "Signal",
+          "path": "homepage-mobbin-trial/reviewed/signal.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"station\""
+        }
+      ],
+      "states": [
+        {
+          "name": "Default channel",
+          "image": "homepage-mobbin-trial/evidence/reviewed-signal-desktop.png",
+          "page": "homepage-mobbin-trial/reviewed/signal.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/signal.html",
+            "selector": ".station",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        },
+        {
+          "name": "Filtered channel list",
+          "image": "homepage-mobbin-trial/evidence/reviewed-signal-remote-filtered.png",
+          "page": "homepage-mobbin-trial/reviewed/signal.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/signal.html",
+            "selector": "#line-bulletin",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ],
+            "activate": "#line-bulletin"
+          }
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/reviewed/signal.html",
+        "selector": ".station",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ]
+      }
+    },
+    {
+      "id": "broadcast-preview",
+      "name": "Broadcast preview",
+      "description": "Keeps the selected live programme, its current progress and primary actions visible.",
+      "group": "Homepage prototype components",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/build.mjs",
+          "from": "function broadcast(",
+          "to": "function signal("
+        }
+      ],
+      "uses": [
+        {
+          "page": "Signal",
+          "path": "homepage-mobbin-trial/reviewed/signal.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"broadcast\""
+        }
+      ],
+      "states": [
+        {
+          "name": "Programme on air",
+          "image": "homepage-mobbin-trial/evidence/reviewed-signal-desktop.png",
+          "page": "homepage-mobbin-trial/reviewed/signal.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/signal.html",
+            "selector": "[data-preview=\"football\"]",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        },
+        {
+          "name": "Preview with restart available",
+          "image": "homepage-mobbin-trial/evidence/reviewed-signal-remote-decision.png",
+          "page": "homepage-mobbin-trial/reviewed/signal.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/signal.html",
+            "selector": "[data-preview=\"bulletin\"]",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ],
+            "activate": "#line-bulletin"
+          }
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/reviewed/signal.html",
+        "selector": ".broadcast:not([hidden])",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ],
+        "height": 350
+      }
+    },
+    {
+      "id": "collection-tile",
+      "name": "Collection tile",
+      "description": "Selects a curated group in Atlas and changes the visible catalogue without leaving the homepage.",
+      "group": "Homepage prototype components",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/build.mjs",
+          "from": "function atlas(",
+          "to": "function page("
+        }
+      ],
+      "uses": [
+        {
+          "page": "Atlas",
+          "path": "homepage-mobbin-trial/reviewed/atlas.html",
+          "mode": "rendered fixture instances",
+          "marker": "class=\"collection\""
+        }
+      ],
+      "states": [
+        {
+          "name": "Collections at entry",
+          "image": "homepage-mobbin-trial/evidence/reviewed-atlas-desktop.png",
+          "page": "homepage-mobbin-trial/reviewed/atlas.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/atlas.html",
+            "selector": ".collection",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        },
+        {
+          "name": "Live collection and audio filters",
+          "image": "homepage-mobbin-trial/evidence/reviewed-atlas-remote-filtered.png",
+          "page": "homepage-mobbin-trial/reviewed/atlas.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/reviewed/atlas.html",
+            "selector": ".collection:nth-of-type(2)",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/reviewed/atlas.html",
+        "selector": ".collection",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ],
+        "height": 230
+      }
+    },
+    {
+      "id": "glassbutton",
+      "name": "GlassButton",
+      "description": "Prism uses this for Watch, Details, programme selection and Back.",
+      "group": "Prism · Liquid Glass",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/liquid/vendor/src/components/liquid-glass/glass-button.tsx"
+        }
+      ],
+      "uses": [
+        {
+          "page": "Prism",
+          "path": "homepage-mobbin-trial/liquid/island.tsx",
+          "live": "homepage-mobbin-trial/liquid/index.html",
+          "mode": "source call sites",
+          "marker": "<GlassButton"
+        }
+      ],
+      "states": [
+        {
+          "name": "Watch and Details",
+          "image": "homepage-mobbin-trial/evidence/prism-desktop.png",
+          "page": "homepage-mobbin-trial/liquid/index.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/liquid/index.html",
+            "selector": "#glass-details",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        },
+        {
+          "name": "Player action and Back",
+          "image": "homepage-mobbin-trial/evidence/prism-remote-restart.png",
+          "page": "homepage-mobbin-trial/liquid/index.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/liquid/index.html",
+            "selector": "#glass-player-back",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ],
+            "activate": "#glass-play-watch"
+          }
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/liquid/index.html",
+        "selector": "#glass-details",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ]
+      }
+    },
+    {
+      "id": "glasstabs",
+      "name": "GlassTabs",
+      "description": "Prism uses tabs to switch content mode and filter live audio.",
+      "group": "Prism · Liquid Glass",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/liquid/vendor/src/components/liquid-glass/glass-tabs.tsx"
+        }
+      ],
+      "uses": [
+        {
+          "page": "Prism",
+          "path": "homepage-mobbin-trial/liquid/island.tsx",
+          "live": "homepage-mobbin-trial/liquid/index.html",
+          "mode": "source call sites",
+          "marker": "<GlassTabs"
+        }
+      ],
+      "states": [
+        {
+          "name": "Discovery modes",
+          "image": "homepage-mobbin-trial/evidence/prism-desktop.png",
+          "page": "homepage-mobbin-trial/liquid/index.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/liquid/index.html",
+            "selector": "[aria-label=\"Browse modes\"]",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ]
+          }
+        },
+        {
+          "name": "Audio filter selection",
+          "image": "homepage-mobbin-trial/evidence/prism-remote-filtered.png",
+          "page": "homepage-mobbin-trial/liquid/index.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/liquid/index.html",
+            "selector": "[aria-label=\"Live audio language\"]",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ],
+            "activateText": "Live TV"
+          }
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/liquid/index.html",
+        "selector": "[aria-label=\"Browse modes\"]",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ]
+      }
+    },
+    {
+      "id": "glassbadge",
+      "name": "GlassBadge",
+      "description": "Marks a currently live programme in Prism.",
+      "group": "Prism · Liquid Glass",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/liquid/vendor/src/components/liquid-glass/glass-badge.tsx"
+        }
+      ],
+      "uses": [
+        {
+          "page": "Prism",
+          "path": "homepage-mobbin-trial/liquid/island.tsx",
+          "live": "homepage-mobbin-trial/liquid/index.html",
+          "mode": "source call sites",
+          "marker": "<GlassBadge"
+        }
+      ],
+      "states": [
+        {
+          "name": "Live status",
+          "image": "homepage-mobbin-trial/evidence/prism-remote-filtered.png",
+          "page": "homepage-mobbin-trial/liquid/index.html",
+          "preview": {
+            "page": "homepage-mobbin-trial/liquid/index.html",
+            "selector": ".programme-kind [data-glass-host]",
+            "media": [
+              "homepage-mobbin-trial/art"
+            ],
+            "activateText": "Live TV"
+          }
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/liquid/index.html",
+        "selector": ".programme-kind [data-glass-host]",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ],
+        "activateText": "Live TV"
+      }
+    },
+    {
+      "id": "glasscard",
+      "name": "GlassCard",
+      "description": "Provides the foreground surface for Prism details and the simulated player.",
+      "group": "Prism · Liquid Glass",
+      "definition": [
+        {
+          "path": "homepage-mobbin-trial/liquid/vendor/src/components/liquid-glass/glass-card.tsx"
+        }
+      ],
+      "uses": [
+        {
+          "page": "Prism",
+          "path": "homepage-mobbin-trial/liquid/island.tsx",
+          "live": "homepage-mobbin-trial/liquid/index.html",
+          "mode": "source call sites",
+          "marker": "<GlassCard"
+        }
+      ],
+      "states": [
+        {
+          "name": "Simulated restart player",
+          "image": "homepage-mobbin-trial/evidence/prism-remote-restart.png",
+          "page": "homepage-mobbin-trial/liquid/index.html"
+        }
+      ],
+      "preview": {
+        "page": "homepage-mobbin-trial/liquid/index.html",
+        "selector": ".detail-sheet",
+        "media": [
+          "homepage-mobbin-trial/art"
+        ],
+        "activate": "#glass-details",
+        "height": 270
+      }
+    }
+  ]
+}

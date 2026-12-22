@@ -1,0 +1,62 @@
+type Ticket = 1..=2;
+type Phase = | Idle | Opening | Playing | Failed;
+const ACCEPT_STALE: Bool;
+
+struct Player {
+    issued: Nat,
+    owner: Nat,
+    completed: Nat,
+    phase: Phase,
+}
+
+impl Player {
+    action init() -> Player {
+        Self { issued: 0, owner: 0, completed: 0, phase: Idle }
+    }
+
+    action watch(self, ticket: Ticket) -> Player {
+        require ticket == self.issued + 1;
+        Self { issued: ticket, owner: ticket, completed: 0, phase: Opening }
+    }
+
+    action complete(self, ticket: Ticket, outcome: Phase) -> Player {
+        require ticket <= self.issued;
+        require outcome == Playing || outcome == Failed;
+        if self.phase == Opening && (self.owner == ticket || ACCEPT_STALE) {
+            Self { ..self, completed: ticket, phase: outcome }
+        } else {
+            self
+        }
+    }
+
+    action back(self) -> Player {
+        Self { ..self, owner: 0, completed: 0, phase: Idle }
+    }
+
+    action next(self) -> Player {
+        any ticket: Ticket {
+            self.watch(ticket),
+            self.complete(ticket, Playing),
+            self.complete(ticket, Failed),
+            self.back()
+        }
+    }
+
+    fn latest_request_owns_playback(self) -> Bool {
+        self.phase != Playing && self.phase != Failed || self.completed == self.owner
+    }
+}
+
+model latest_request {
+    const ACCEPT_STALE = false;
+    init = Player::init;
+    next = Player::next;
+    invariants = [Player::latest_request_owns_playback];
+    deadlock = false;
+}
+
+model stale_completion {
+    ..latest_request;
+    const ACCEPT_STALE = true;
+    expect = invariant(Player::latest_request_owns_playback);
+}

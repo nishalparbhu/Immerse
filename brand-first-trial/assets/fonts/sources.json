@@ -1,0 +1,106 @@
+[
+  {
+    "family": "barlow-condensed",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.1",
+    "files": [
+      "barlow-condensed-latin-700-normal.woff2"
+    ]
+  },
+  {
+    "family": "manrope",
+    "version": "5.3.2",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/manrope@5.3.2",
+    "files": [
+      "manrope-latin-400-normal.woff2",
+      "manrope-latin-600-normal.woff2"
+    ]
+  },
+  {
+    "family": "instrument-serif",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.3.1",
+    "files": [
+      "instrument-serif-latin-400-normal.woff2"
+    ]
+  },
+  {
+    "family": "dm-sans",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.3.1",
+    "files": [
+      "dm-sans-latin-400-normal.woff2",
+      "dm-sans-latin-600-normal.woff2"
+    ]
+  },
+  {
+    "family": "outfit",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.3.1",
+    "files": [
+      "outfit-latin-600-normal.woff2"
+    ]
+  },
+  {
+    "family": "source-sans-3",
+    "version": "5.3.2",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.3.2",
+    "files": [
+      "source-sans-3-latin-400-normal.woff2",
+      "source-sans-3-latin-600-normal.woff2"
+    ]
+  },
+  {
+    "family": "space-grotesk",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.3.1",
+    "files": [
+      "space-grotesk-latin-700-normal.woff2"
+    ]
+  },
+  {
+    "family": "ibm-plex-sans",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5.3.1",
+    "files": [
+      "ibm-plex-sans-latin-400-normal.woff2",
+      "ibm-plex-sans-latin-600-normal.woff2"
+    ]
+  },
+  {
+    "family": "noto-sans-arabic",
+    "version": "5.3.1",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-arabic@5.3.1",
+    "files": [
+      "noto-sans-arabic-arabic-400-normal.woff2"
+    ]
+  },
+  {
+    "family": "noto-sans-devanagari",
+    "version": "5.3.2",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5.3.2",
+    "files": [
+      "noto-sans-devanagari-devanagari-400-normal.woff2"
+    ]
+  },
+  {
+    "family": "noto-sans-jp",
+    "version": "5.3.2",
+    "license": "OFL-1.1",
+    "package": "https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5.3.2",
+    "files": [
+      "noto-sans-jp-sample.woff2"
+    ],
+    "googleFont": "https://fonts.gstatic.com/l/font?kit=-F6jfjtqLzI2JPCgQBnw7HFyzSD-AsregP8VFBEj757A2Ve-FiQs61vC2UDYirul2A&skey=72472b0eb8793570&v=v57"
+  }
+]
