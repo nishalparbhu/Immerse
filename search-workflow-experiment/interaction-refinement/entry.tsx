@@ -3,6 +3,7 @@ import type { ContentLanguage } from '../../src/prototypes/shared-homepages/ui-l
 import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useOptimistic, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { ScrollingText } from './scrolling-text';
+import { LineupLab, lineupView } from './lineup-lab';
 import { createRoot } from 'react-dom/client';
 import { createPortal, flushSync } from 'react-dom';
 import { Premiere } from '../../src/prototypes/premiere/app';
@@ -1740,5 +1741,9 @@ createRoot(document.getElementById('app')!).render(<>
       versionLab ? <VersionLab initial={versionLab} home={previewHome} /> :
         playerParams.has('watchGlassLab') ? <WatchGlassLab home={previewHome} /> :
           playerParams.has('frostLab') ? <FrostLab home={previewHome} /> :
-            playerParams.has('fullCatalogue') ? <FullCatalogue /> : <App />}
+            playerParams.has('fullCatalogue') ? <FullCatalogue /> :
+              lineupView && !pilotRequested ? <GlassFinishContext.Provider value={readGlassFinish()}><NeutralGlass.Provider value={true}>
+                <LineupLab initial={lineupView} rail={(mobile, tv) => <Rail page="guide" mobile={mobile} tv={tv}
+                  route={page => location.assign(pageUrl({ page }))} close={() => location.assign(previewHome)} />} />
+              </NeutralGlass.Provider></GlassFinishContext.Provider> : <App />}
 </>);
