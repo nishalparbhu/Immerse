@@ -4,3 +4,8 @@ evidence/
 .env
 .env.*
 !.env.example
+dist/
+.codex-attachments/
+*.local
+playwright-report/
+test-results/

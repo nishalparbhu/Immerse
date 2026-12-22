@@ -1,0 +1,58 @@
+.watch-glass-lab { width: min(1160px, 100%); margin-inline: auto; padding: clamp(20px, 4vw, 56px); color: #f3f6ff; }
+.watch-glass-header { display: grid; justify-items: start; gap: 16px; margin-block-end: 28px; }
+.watch-glass-header a { font-weight: 700; color: #adcbff; }
+.watch-glass-header h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -.04em; }
+.watch-glass-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 26px 18px; }
+.watch-glass-example { min-inline-size: 0; }
+.watch-glass-example h2 { margin: 12px 0 3px; font-size: 1.13rem; }
+.watch-glass-example p { margin: 0; color: #b7c0d4; font-size: .9rem; }
+.watch-glass-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-block-size: 135px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(125deg, #080e24aa, #0b163422 65%, #06172c99), var(--sample-art) center 53% / cover, #203950;
+}
+.watch-glass-lab .watch-glass-sample {
+  box-sizing: border-box;
+  position: relative;
+  height: 48px;
+  padding: 0 19px;
+  border-radius: 100px;
+  border: 1px solid var(--sample-rim);
+  background: color-mix(in srgb, var(--sample-fill) var(--sample-cover), transparent);
+  color: #fff;
+  text-shadow: 0 1px 3px #091935;
+  backdrop-filter: blur(3px) saturate(140%);
+  transition: scale 180ms ease-out;
+}
+.watch-glass-lab .watch-glass-icon { width: 48px; padding: 0; }
+.watch-glass-lab .watch-glass-sample::before, .watch-glass-lab .watch-glass-sample::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.watch-glass-lab .watch-glass-sample::before { z-index: -1; background: var(--sample-reflection, linear-gradient(#dce9ff20, transparent 60%)); }
+.watch-glass-lab .watch-glass-sample::after { box-shadow: inset 0 1px 3px var(--sample-shine), inset 0 -3px 8px #12274685, 0 3px 14px #07143280; }
+[data-glass-tone-example="Ice Blue"] { --sample-reflection: linear-gradient(115deg, #b8e7ff67, #75c6ff36 43%, transparent 70%); }
+[data-glass-tone-example="Deep Ocean"] { --sample-reflection: linear-gradient(#30519e18, #061f5a73); }
+[data-glass-tone-example="Electric Blue"] { --sample-reflection: var(--electric-blue-reflection); }
+[data-glass-tone-example="Blue Smoke"] { --sample-reflection: linear-gradient(140deg, #c4d7ee49, #8e9cba19 65%); }
+[data-glass-tone-example="Blue Prism"] { --sample-reflection: linear-gradient(105deg, #7debff48, #6553f94d 55%, #6a61ff73); }
+.watch-glass-lab[data-finish=frosted] .watch-glass-sample:not([data-glass-ready]) {
+  background: color-mix(in srgb, var(--sample-fill) calc(var(--sample-cover) + 12%), #b8d0f04d);
+  backdrop-filter: blur(10px) saturate(135%);
+}
+.watch-glass-lab[data-finish=frosted] .watch-glass-sample::after { background: color-mix(in srgb, var(--sample-shine) 32%, transparent); }
+.watch-glass-sample:hover { scale: 1.055; }
+.watch-glass-sample:active { scale: .97; }
+.watch-glass-sample:focus-visible { outline: 2px solid #e1edff; outline-offset: 3px; }
+.watch-glass-feedback { min-block-size: 1.5em; color: #b7c0d4; margin-block: 22px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .watch-glass-lab .watch-glass-sample { scale: none; transition: none; }
+}

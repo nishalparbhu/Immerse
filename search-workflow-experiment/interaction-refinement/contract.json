@@ -1,0 +1,8 @@
+{
+  "viewports": {"tv":[1920,1080],"laptop":[1440,900],"tablet":[1024,768],"phone":[390,844],"uhd":[3840,2160]},
+  "navigation": {"labels":["Home","Search","TV Guide","You","Settings"],"pointer":"activate and show the glass selection","remote":"arrows move focus and Select opens","phone":"bottom dock"},
+  "home": {"items":8,"carouselIntervalMs":7000},
+  "cards": {"focusScale":1.8,"restScale":0.9,"maxRestingWidthPx":260,"focusWidthTolerancePx":1,"maxVerticalShiftPx":1,"previewDelayMs":400,"maxPlayingPreviews":1},
+  "media": {"defaultSound":"muted","soundPreference":"explicit opt-in","unsupported":"artwork","reducedMotion":"artwork","phone":"artwork","testData":"local synthetic clips","sources":{"coast":"live-fixture","jazz":"catchup-fixture","local":"trailer-fixture","summit":"series-fixture","last-screening":"trailer-fixture","night-ferry":"series-fixture"}},
+  "handoff": {"capture":["resting","focused","previewing","reduced-motion","phone"],"review":["focus containment","card hierarchy","badge colour and weight","rail alignment","motion and audio"]}
+}

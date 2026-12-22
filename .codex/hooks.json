@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node verification/codex-verify.mjs",
+            "timeout": 10,
+            "statusMessage": "Reading Immerse verification rules"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node verification/codex-verify.mjs",
+            "timeout": 60,
+            "statusMessage": "Verifying changes to Immerse"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node verification/codex-verify.mjs",
+            "timeout": 540,
+            "statusMessage": "Checking Immerse handoff in Workflow Lab"
+          }
+        ]
+      }
+    ]
+  }
+}

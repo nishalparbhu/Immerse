@@ -1,0 +1,30 @@
+@import url("vendor/marks.css");
+@font-face{font-family:"Barlow Condensed";src:url(assets/fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-400-normal.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-600-normal.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/dm-sans-latin-600-normal.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:Outfit;src:url(assets/fonts/outfit-latin-600-normal.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(assets/fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(assets/fonts/source-sans-3-latin-600-normal.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(assets/fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Noto Sans Arabic";src:url(assets/fonts/noto-sans-arabic-arabic-400-normal.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"Noto Sans Devanagari";src:url(assets/fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0900-097F,U+A8E0-A8FF}
+@font-face{font-family:"Noto Sans JP";src:url(assets/fonts/noto-sans-jp-sample.woff2) format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+306E,U+4ECA,U+591C,U+756A,U+7D44}
+
+[data-type="beacon"]{--display:"Barlow Condensed";--display-weight:700;--type-track:-.01em;--body:Manrope}
+[data-type="marquee"]{--display:"Instrument Serif";--display-weight:400;--type-track:-.025em;--body:"DM Sans"}
+[data-type="current"]{--display:Outfit;--display-weight:600;--type-track:-.045em;--body:"Source Sans 3"}
+[data-type="signal"]{--display:"Space Grotesk";--display-weight:700;--type-track:-.065em;--body:"IBM Plex Sans"}
+[data-type]{--scripts:"Noto Sans Arabic","Noto Sans Devanagari","Noto Sans JP",sans-serif}
+.lockup{display:inline-flex;align-items:center;gap:.36em;white-space:nowrap;line-height:1;color:inherit}
+.identity-mark{display:inline-block;height:1em;width:1em;flex:none;background:currentColor;mask:var(--mark) center/contain no-repeat}
+.wordmark{display:inline-block}
+.identity-beacon .wordmark{font:700 1em/.9 "Barlow Condensed",sans-serif;letter-spacing:.085em;text-transform:uppercase}
+.identity-marquee .wordmark{font:400 1.18em/.85 "Instrument Serif",serif;letter-spacing:-.055em}
+.identity-current .wordmark{font:600 .94em/1 Outfit,sans-serif;letter-spacing:-.06em;text-transform:lowercase}
+.identity-signal .wordmark{font:700 .72em/1 "Space Grotesk",sans-serif;letter-spacing:.13em;text-transform:uppercase}
+

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "requiredChecks": [
+    "repo.handoff-verification",
+    "ui.settings-shared-frame",
+    "ui.shared-header-brand"
+  ],
+  "review": {
+    "codexStop": true
+  },
+  "rulePlan": "verification/rule-plan.mjs",
+  "existingReviewRules": [
+    "ui.dropdown-outside-click",
+    "ui.shared-edition-order",
+    "ui.search-recents-and-tv-keypad",
+    "ui.episode-row-alignment",
+    "ui.glass-finish-preference",
+    "ui.live-badge-single-caption",
+    "ui.home-published-feed",
+    "ui.player-surface-and-seek",
+    "ui.whole-minute-runtimes",
+    "ui.intentional-dividers",
+    "ui.liquid-glass-first",
+    "ui.prototype-frame",
+    "ui.page-pattern-contract",
+    "ui.shelf-focus-geometry",
+    "ui.tv-remote-navigation",
+    "ui.home-recommendation-shelves",
+    "ui.details-information-hierarchy",
+    "ui.toast-undo",
+    "ui.details-favorite-actions",
+    "ui.home-tab-motion",
+    "ui.full-width-neutral-glass",
+    "ui.connected-catalogue-states",
+    "guide.channel-number-oracle",
+    "catalogue.integrated-sources-first",
+    "guide.connected-lineup",
+    "playback.spock-handoff"
+  ]
+}

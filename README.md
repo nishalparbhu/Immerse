@@ -4,4 +4,16 @@ A fresh Jellyfin Web frontend built with Effect UI, and a pilot for verification
 
 The first milestone uses synthetic media and a separate Jellyfin test instance. A public installable release follows a clean install on supported Jellyfin versions and a provenance review. The current installation remains the reference deployment.
 
-With Node 24, run `npm ci --ignore-scripts` then `npm run verify`. Review the results in `evidence/`. See the [pilot brief](docs/pilot.md) for the integration boundary and release criteria.
+## Development
+
+Use Node 24 and Git. Run `npm ci --ignore-scripts`, `npx playwright install chromium` and `npm run build`. Use one worktree per task. In Codex, select the Immerse environment and start from `codex/immerse-development` while its PR is open. The terminal equivalent is `npm run task -- short-name` from that clean branch.
+
+| Point | Command or trigger | Result |
+| --- | --- | --- |
+| Edits | Trusted Codex hooks or `npm run verify` | Fast feedback |
+| Handoff | Stop hook or `npm run verify:handoff` before committing | Changed behaviour checks and evidence |
+| Local history | `npm run lab` | [Workflow Lab](http://127.0.0.1:43266/tasks) |
+| Publication | `npm run publish:task` on a clean, reviewed task branch | Verify, push and open or reuse a draft PR with Git's GitHub credentials |
+| Review | Inspect the PR on GitHub | GitHub Actions runs `npm run verify:ci` and attaches a report for that commit |
+
+After integration use `npm run publish:task -- main`. Review hooks for each new trusted checkout. Local results cannot approve a merge. Live services and physical devices require independent checks.

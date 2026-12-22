@@ -6,9 +6,26 @@
     "node": ">=24"
   },
   "scripts": {
-    "verify": "node verification/check-playback.mjs && node verification/check-shell.mjs"
+    "verify": "node verification/verify.mjs",
+    "verify:handoff": "node verification/review.mjs",
+    "verify:ui": "node --test verification/ui-components.test.mjs && node verification/check-ui-components.mjs",
+    "ui:component": "node verification/check-ui-components.mjs --lookup",
+    "verify:assurance": "npm --prefix verification/assurance run verify",
+    "build": "node verification/build.mjs",
+    "lab": "node verification/workflow/lab.mjs",
+    "publish:task": "node verification/workflow/publish.mjs",
+    "task": "node verification/workflow/task.mjs",
+    "verify:ci": "node verification/workflow/ci.mjs"
   },
   "dependencies": {
-    "effect": "4.2.0"
+    "@ui-sdk/react": "0.1.0-beta.13",
+    "effect": "4.2.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1",
+    "typescript": "5.9.3"
   }
 }

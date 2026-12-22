@@ -1,0 +1,568 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "ui.changed-interactions",
+      "title": "Exercise affected playback and navigation controls",
+      "category": "Frontend",
+      "explanation": "Check provider commands, keyboard input, rendered tracks and hit targets in Clear and Frosted.",
+      "appliesTo": "Player, catalogue, search and shared preview dependencies.",
+      "source": "verification/impact.mjs",
+      "enforcer": {
+        "command": "node verification/check-selected.mjs",
+        "automatic": ["handoff", "ci"],
+        "tool": "Playwright",
+        "kind": "Selected interaction and appearance checks",
+        "trigger": "Changed inputs and their consumers",
+        "integration": "Workflow Lab and GitHub Actions"
+      }
+    },
+    {
+      "id": "ui.frosted-neutral-material",
+      "title": "Keep Frosted consistent across controls and open surfaces",
+      "category": "Frontend",
+      "explanation": "Apply the shared Frosted material to the trigger and the visible surfaces it opens. Keep Clear distinct and Watch Electric Blue.",
+      "appliesTo": "The More and App language menus, Recording permission popover, Search filters, Recorded trigger, and registered dropdowns and button groups in the interaction preview.",
+      "verification": "Require each new shared dropdown trigger and button group to have a browser case in verification/glass-surface-cases.json. Chromium checks visible parts and selected group items in Clear and Frosted with WebGL active and disabled.",
+      "source": "search-workflow-experiment/interaction-refinement/glass-finish.css",
+      "enforcer": {
+        "tool": "Playwright and Chromium",
+        "kind": "Rendered material and interaction",
+        "command": "node verification/check-frosted-material.mjs",
+        "automatic": ["handoff", "ci"],
+        "integration": "Workflow Lab rule plan and GitHub Actions",
+        "trigger": "Required at automatic handoff and in CI.",
+        "integrationSource": "verification/rule-plan.mjs"
+      },
+      "artifacts": [
+        { "path": "evidence/frosted-details/report.json", "label": "Glass paint and interaction by surface and renderer" }
+      ]
+    },
+    {
+      "id": "repo.handoff-verification",
+      "title": "Run repository verification and the added acceptance tests",
+      "category": "Workflow",
+      "explanation": "Verify the existing component, playback and shell rules. Discover additional feature tests under verification/acceptance.",
+      "appliesTo": "Every code handoff and pull request.",
+      "source": "verification/verify.mjs",
+      "enforcer": {
+        "tool": "Node.js",
+        "kind": "Source, playback, shell and acceptance tests",
+        "command": "node verification/verify.mjs --acceptance",
+        "integration": "Workflow Lab and GitHub Actions",
+        "trigger": "At managed handoff, trusted Codex Stop and in PR CI.",
+        "integrationSource": ".workflowlab/workflow.json"
+      }
+    },
+    {
+      "id": "ui.settings-shared-frame",
+      "title": "Keep Settings at the shared page width with working preferences and reports",
+      "category": "Frontend",
+      "explanation": "Settings uses the same page width as the app frame at each screen size. Its tabs keep the existing preferences and reports usable.",
+      "verification": "Build the preview from source. Playwright checks the actual frame and preference widths, the preference controls and the report tabs with synthetic data.",
+      "appliesTo": "Immerse interaction preview Settings on desktop, phone, tablet and TV.",
+      "source": "search-workflow-experiment/interaction-refinement/check-settings.mjs",
+      "enforcer": {
+        "tool": "Playwright and Chromium",
+        "kind": "Browser geometry and interaction",
+        "command": "node search-workflow-experiment/interaction-refinement/check-settings.mjs",
+        "integration": "Workflow Lab and GitHub Actions",
+        "trigger": "At managed handoff, trusted Codex Stop and in PR CI.",
+        "integrationSource": ".workflowlab/workflow.json"
+      }
+    },
+    {
+      "id": "ui.dropdown-outside-click",
+      "title": "Let the first outside click activate its target",
+      "category": "Frontend",
+      "explanation": "Close the open dropdown on an outside click. Let the clicked control perform its normal action, including opening another dropdown, on that same click.",
+      "appliesTo": "The shared Immerse GlassDropdownMenu.",
+      "source": "src/ui/liquid-glass.ts",
+      "verification": "Chromium opens Subtitles, clicks Speed once, verifies Speed is the only open menu, then clicks Full screen once to close Speed and enter fullscreen.",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Dropdown pointer interaction assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-player-feedback.mjs --menus",
+        "integration": "Local preview checks",
+        "trigger": "Run when shared dropdown interactions change."
+      }
+    },
+    {
+      "id": "ui.shared-edition-order",
+      "title": "Use one version order for Quick Play and Details",
+      "category": "Frontend",
+      "explanation": "Put the preferred audio language first and prefer known audio to unknown audio. For VOD, sort the other known languages alphabetically, then sort within each language by preferred-language subtitles and descending resolution. For live channels, sort by descending resolution, verified guide and archive availability within the audio priority. Show guide and catch-up availability beside live editions when supported. Details opens on the first result and keeps a version the viewer selects explicitly. Quick Play resumes the saved edition, plays a sole edition directly, or offers the available editions in the shared Liquid Glass dropdown.",
+      "appliesTo": "Quick Play, Details, and the combined media-card badges for VOD and compatible live-channel copies in the interaction preview.",
+      "source": "search-workflow-experiment/interaction-refinement/media-editions.ts",
+      "verification": "Chromium compares picker ordering, checks the combined badge, and checks the playback ticket and seek offset. A single edition and a saved edition must both start with the picker closed.",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Edition picker and playback selection assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-edition-choices.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run when edition facts, sorting, or Quick Play change."
+      }
+    },
+    {
+      "id": "ui.search-recents-and-tv-keypad",
+      "title": "Show Search history only when populated and summon the TV keypad",
+      "category": "Frontend",
+      "explanation": "Use the upstream GlassSearch control directly and center it above the content on every screen. Let Liquid Glass paint the filters and show the selected category inside the field. Typing updates the field immediately, and Search runs the latest query after a short pause. With the empty field focused, the arrow towards navigation opens the rail. Only TV mode uses Up to enter a separate category row. Suggestions start without a keyboard highlight. Down highlights the first suggestion, and Enter dismisses suggestions until Down explicitly enters them outside TV mode. Center the directional recent-search grid and use the shelf card width and gap. TV activation opens the numeric keypad and focuses its centre key. Back restores focus to the search field and leaving the keypad dismisses it.",
+      "appliesTo": "Immerse Search on desktop, tablet, phone and TV.",
+      "source": "search-workflow-experiment/interaction-refinement/instant-search.tsx",
+      "verification": "Chromium checks recents, the keypad, remote multi-tap, Back, filter material, the initial suggestion highlight, worker startup, field typing and deletion during delayed catalogue results, and distinct +1 channels.",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Responsive Search and focus assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-instant-search.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run when Search layout, recent history or TV controls change."
+      }
+    },
+    {
+      "id": "ui.episode-row-alignment",
+      "title": "Align episode runtimes at the trailing edge",
+      "category": "Frontend",
+      "explanation": "Keep the runtime at the end of every episode row as synopsis lengths vary. Keep the Watched indicator on the thumbnail. Leave quality, audio and subtitle badges out of episode rows. Keep episode and schedule lists free of metadata-provider marks.",
+      "appliesTo": "Programme Details episodes and channel schedules.",
+      "source": "search-workflow-experiment/interaction-refinement/details-layouts.css",
+      "verification": "Chromium measures each episode runtime relative to its row padding and checks that episode attribution marks are absent.",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Details geometry assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-details.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run when episode or schedule row layout changes."
+      }
+    },
+    {
+      "id": "ui.glass-finish-preference",
+      "title": "Apply Clear and Frosted finishes to the same Liquid Glass controls",
+      "category": "Frontend",
+      "explanation": "Visual Settings offers Clear and Frosted, remembers the choice across reloads, and makes the selected tab visually distinct. Watch, Resume and Play use the shared blue treatment in both finishes. Keep component dimensions, spacing, motion, grouping, interaction and focus consistent. Apply the finish to both the trigger and the open panel. Menus and popovers grow over their trigger. Player settings use the attached Liquid Glass motion above the icon tray. Play and Favorite on tiles scale by the same amount on hover. Match the height and internal padding of the primary and secondary actions on Details.",
+      "appliesTo": "Liquid Glass controls, surfaces and overlays in the interaction preview.",
+      "source": "search-workflow-experiment/interaction-refinement/glass-finish.css",
+      "verification": "Browser checks verify settings persistence, Search filter geometry, blue Watch and Play, matching Details action geometry, the same trigger coverage in both finishes, the Frosted menu surface, and one-click player menu switching.",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Preference and visual-style assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-settings.mjs && node search-workflow-experiment/interaction-refinement/check-instant-search.mjs && node search-workflow-experiment/interaction-refinement/check-details.mjs && node search-workflow-experiment/interaction-refinement/check-player-feedback.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run when the finish preference or Settings layout changes."
+      }
+    },
+    {
+      "id": "ui.live-badge-single-caption",
+      "title": "Share the animated Liquid Glass Live badge",
+      "category": "Frontend",
+      "explanation": "Pass the localized Live caption to the shared Liquid Glass Badge so its marquee runs and assistive technology reads the caption once. Use the component's still caption when the viewer requests reduced motion. Give the badge and the programme title separate layout space. Center it on the same horizontal line as Back in the player.",
+      "appliesTo": "Immerse Live badges in the hero, cards, programme details, schedules, guide and player.",
+      "source": "src/prototypes/shared-homepages/components.tsx",
+      "verification": "Browser checks count the accessible caption, measure its still-state insets, check marquee motion and player alignment, and reject intersection with programme titles.",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Caption and geometry regression",
+        "command": "node search-workflow-experiment/interaction-refinement/check-details.mjs && node search-workflow-experiment/interaction-refinement/check-player-feedback.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run when the shared Live badge, guide or schedule layout changes."
+      }
+    },
+    {
+      "id": "ui.home-published-feed",
+      "title": "Prepare nearby Home shelves before they enter view",
+      "category": "Frontend",
+      "explanation": "Use the published Home snapshot by default when available. Rotate the discovery selection daily and refresh cached programme listings more frequently. Show the cached snapshot during refresh and prepare nearby artwork before scrolling exposes it.",
+      "appliesTo": "The connected Immerse Home page and its background feed.",
+      "source": "search-workflow-experiment/interaction-refinement/home-feed.ts",
+      "verification": "The browser checks a sampled current listing, horizontal controls, offscreen artwork decode, zero per-channel lookups, and rendering while refresh is held open. HomeDiscoveryTests checks that the selection stays stable for one day and changes the next day.",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Browser data and artwork preparation regression",
+        "command": "node search-workflow-experiment/interaction-refinement/check-published-home.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run when Home changes its catalogue feed, caching or row preparation."
+      }
+    },
+    {
+      "id": "ui.player-surface-and-seek",
+      "title": "Keep playback controls coherent while a seek is pending",
+      "category": "Frontend",
+      "explanation": "Reveal controls when the video surface is clicked or touched. Place Play beneath the timeline at its leading edge on every screen. When the timeline has two timecodes, give them equal visible gaps from the track. Hold the committed position while the adapter loads it and keep a visible keyboard focus ring for the timeline. During a delayed live interruption, keep the viewer at the same broadcast time and recover with a matching archive when available. Rejoin the live edge after the viewer selects Go Live. The diagnostics icon stays visible while it toggles its popover. Downloaded VOD subtitles attach while playback continues.",
+      "appliesTo": "The connected Immerse player at desktop, mobile and TV sizes.",
+      "source": "search-workflow-experiment/interaction-refinement/player-lab.tsx",
+      "verification": "The browser compares the gaps above the diagnostics and settings controls, checks the shared icon press motion, measures both timecode gaps with unequal-length text, and checks the thumb and pointer outline while the requested position loads.",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Player input and pending-seek assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-player-feedback.mjs && node search-workflow-experiment/interaction-refinement/check-live-recovery.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run when player input, dock or timeline changes."
+      }
+    },
+    {
+      "id": "ui.whole-minute-runtimes",
+      "title": "Display runtimes and time remaining in whole minutes",
+      "category": "Frontend",
+      "explanation": "Round presentation to the nearest whole minute, carry 60 minutes into an hour, and keep decimal fractions out of durations. Playback timecodes keep their seconds.",
+      "appliesTo": "Runtime and remaining-time labels on media cards, title and episode details.",
+      "source": "search-workflow-experiment/interaction-refinement/home-catalogue.ts",
+      "verification": "The check rejects the previous fractional result and covers minute, hour, and carry cases.",
+      "enforcer": {
+        "tool": "Node.js",
+        "kind": "Formatter assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-polish.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run when changing runtime displays or the duration formatter."
+      }
+    },
+    {
+      "id": "ui.intentional-dividers",
+      "title": "Group content with spacing and headings by default",
+      "category": "Frontend",
+      "explanation": "Add a horizontal divider only when the UI task explicitly asks for one.",
+      "verification": "The Settings browser check rejects horizontal dividers between rows and proves this by injecting the previous border.",
+      "appliesTo": "All new and updated application UI. The current browser check covers Settings.",
+      "source": "search-workflow-experiment/interaction-refinement/check-settings.mjs",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Browser style assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-settings.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run during Settings layout review."
+      }
+    },
+    {
+      "id": "ui.liquid-glass-first",
+      "title": "Use Liquid Glass when it provides a matching component",
+      "category": "Frontend",
+      "explanation": "Use the shared Liquid Glass implementation for the UI types listed in the component policy. Build product-specific UI by composing those controls. Register a platform fallback with evidence when needed.",
+      "verification": "The check scans app source for handwritten equivalents and competing toolkit imports. It checks the shared exports and the hashes of the original imported files.",
+      "appliesTo": "Application JavaScript, TypeScript, JSX and HTML under src/",
+      "source": "src/ui/component-policy.json",
+      "enforcer": {
+        "tool": "Node.js and the TypeScript parser",
+        "kind": "Source policy and vendor provenance checks",
+        "command": "npm run verify:ui",
+        "integration": "Project verify script and GitHub Actions",
+        "trigger": "Runs through npm run verify in GitHub Actions and after changes made by supported Codex edit and shell tools once the project hooks are trusted.",
+        "integrationSource": ".github/workflows/verify.yml"
+      },
+      "artifacts": [{"path": "evidence/ui-components.json", "label": "Liquid Glass component check"}]
+    },
+    {
+      "id": "ui.shared-header-brand",
+      "title": "Keep the Immerse wordmark the same size across standard pages",
+      "category": "Frontend",
+      "explanation": "Use the wordmark supplied by the shared header. Keep the wordmark and symbol dimensions equal across standard pages at the same screen width.",
+      "verification": "Open each standard route and compare the dimensions and font size with Home at TV, desktop, tablet and phone widths. The injected-override trial demonstrates that a changed Search wordmark fails.",
+      "appliesTo": "Home, Search, TV Guide, You and Settings in the interaction preview",
+      "source": "search-workflow-experiment/interaction-refinement/check-shared-header.mjs",
+      "enforcer": {
+        "tool": "Playwright and Chromium",
+        "kind": "Browser geometry",
+        "command": "node search-workflow-experiment/interaction-refinement/check-shared-header.mjs",
+        "integration": "Workflow Lab and GitHub Actions",
+        "trigger": "At managed handoff, trusted Codex Stop and in PR CI.",
+        "integrationSource": ".workflowlab/workflow.json"
+      }
+    },
+    {
+      "id": "ui.prototype-frame",
+      "title": "Build guide prototypes in the approved Immerse frame",
+      "category": "Frontend",
+      "explanation": "Guide previews inherit the app brand, type, palette and navigation, and render the shared Glass card, action and schedule picker. Guide color declarations use project tokens.",
+      "verification": "Compare the actual logo, typography, tokens and navigation with Home at desktop and phone widths, and inspect the rendered controls. The source-only mode checks the guide palette early.",
+      "appliesTo": "The six registered Immerse TV Guide prototype routes",
+      "source": "verification/check-native-prototypes.mjs",
+      "enforcer": {
+        "tool": "Node.js and Playwright",
+        "kind": "Native prototype frame",
+        "command": "node verification/check-native-prototypes.mjs",
+        "integration": "Workflow Lab opt-in page-native.v1 recipe",
+        "trigger": "Managed native prototype handoff"
+      },
+      "artifacts": [
+        {
+          "path": "evidence/native-prototype-frame.json",
+          "label": "Native guide frame results"
+        }
+      ]
+    },
+    {
+      "id": "ui.page-pattern-contract",
+      "title": "Reuse Immerse schedule navigation and keep schedule chrome clear",
+      "category": "Frontend",
+      "explanation": "Guide patterns and Programme Details share one schedule-day picker. In the guide, the frame owns the clock and channel feedback appears after an action.",
+      "verification": "Inspect each consumer’s JSX import and exercise the rendered variants, including the shared menu, quiet idle status and invalid-channel feedback.",
+      "appliesTo": "Programme Details and the six TV Guide recipe previews",
+      "source": "verification/check-guide-page-patterns.mjs",
+      "enforcer": {
+        "tool": "TypeScript parser and Playwright",
+        "kind": "Required project recipe check",
+        "command": "node verification/check-guide-page-patterns.mjs",
+        "integration": "Workflow Lab managed page-patterns.v1 runner",
+        "trigger": "Runs automatically when a page-patterns.v1 review is released by the managed runner."
+      },
+      "artifacts": [
+        {
+          "path": "evidence/guide-page-patterns.json",
+          "label": "Rendered guide pattern results"
+        }
+      ]
+    },
+    {
+      "id": "ui.shelf-focus-geometry",
+      "title": "Keep Home shelves aligned as titles gain focus and load previews",
+      "category": "Frontend",
+      "explanation": "Use the shared card width for resting and keyboard-focused cards. On desktop, show hover previews above the shelf without resizing it. Keep artwork and surrounding rows vertically stable.",
+      "verification": "The browser measures shelf geometry during focus and during a throttled preview load.",
+      "appliesTo": "Home shelves in the interaction refinement preview",
+      "source": "search-workflow-experiment/interaction-refinement/contract.json",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Browser geometry assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/alignment.mjs full-width --geometry-only",
+        "integration": "Local preview checks",
+        "trigger": "Run during Home interaction review.",
+        "integrationSource": "search-workflow-experiment/interaction-refinement/alignment.mjs"
+      },
+      "artifacts": [{"path": "search-workflow-experiment/interaction-refinement/captures/alignment/full-width/report.json", "label": "Throttled Home and Live TV shelf layout results"}]
+    },
+    {
+      "id": "ui.tv-remote-navigation",
+      "title": "Support TV directional navigation, OK and Back on every app page",
+      "category": "Frontend",
+      "explanation": "Use arrows to move focus and OK or Enter to open a closed menu. On non-mobile screens in TV mode, move the next card to the leading edge at resting width, then expand it. Vertical movement enters the destination shelf at its first visible card. Mouse pointer input temporarily uses the desktop card in place. The next directional key restores TV navigation.",
+      "verification": "The main browser check covers the rail, first visible card, horizontal movement before expansion, and menu activation from details. The refinement browser check switches between mouse pointer and directional input within a TV shelf.",
+      "appliesTo": "All app pages. The browser check covers the interaction refinement preview.",
+      "source": "src/prototypes/shared-homepages/spatial.ts",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Browser interaction assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run during UI interaction review.",
+        "integrationSource": "search-workflow-experiment/interaction-refinement/check.mjs"
+      },
+      "artifacts": [
+        {"path": "search-workflow-experiment/interaction-refinement/captures/browser.json", "label": "TV remote browser results"},
+        {"path": "search-workflow-experiment/interaction-refinement/captures/refinement-browser.json", "label": "TV pointer and directional navigation results"}
+      ]
+    },
+    {
+      "id": "ui.home-recommendation-shelves",
+      "title": "Use responsive full-artwork media cards and recommendation shelves",
+      "category": "Frontend",
+      "explanation": "Use shared media cards and show each available title in its shelf. Give each connected series one shelf card and list its episodes on the details page. Prefer programme artwork, then the station logo for TV broadcasts. When artwork is unavailable, center a TV or clapperboard icon according to the media type. Use desktop scroll controls, touch swipes, and directional focus to move within the shelf. Show an arrow only when more cards can be revealed in its direction. While hovering in desktop preview mode, show Play and Favorite only on the larger card. On phones, keep actions at the top left and hide metadata badges. Quick Play offers an edition picker when a title has multiple copies and opens the Immerse player for the chosen copy.",
+      "verification": "Chromium checks hero rotation, long titles, artwork fallbacks, station-logo transparency, badge placement, desktop scrolling, shelf ends, touch, and keyboard focus.",
+      "appliesTo": "Media cards and recommendations in the interaction preview",
+      "source": "search-workflow-experiment/interaction-refinement/entry.tsx",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Browser interaction and geometry assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check.mjs && node search-workflow-experiment/interaction-refinement/check-refinement.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run during Home interaction review.",
+        "integrationSource": "search-workflow-experiment/interaction-refinement/check.mjs"
+      },
+      "artifacts": [
+        {"path": "search-workflow-experiment/interaction-refinement/captures/browser.json", "label": "Media card and shelf results"},
+        {"path": "search-workflow-experiment/interaction-refinement/captures/refinement-browser.json", "label": "Hover card action visibility results"},
+        {"path": "search-workflow-experiment/interaction-refinement/captures/home-tabs-after.json", "label": "Phone card actions and Home tab motion"},
+        {"path": "search-workflow-experiment/interaction-refinement/captures/search-instant-browser.json", "label": "Shared media cards and shelves in Instant Search"}
+      ]
+    },
+    {
+      "id": "ui.details-information-hierarchy",
+      "title": "Group facts and list schedules by day",
+      "category": "Frontend",
+      "explanation": "Use bold keys and a tighter gap between a key and its value than between facts. Keep the schedule scrollable with a hidden scrollbar. List calendar days from oldest to newest and initially select Today. Open today at the current programme and retain earlier listings above it. Show catch-up availability on earlier listings and keep the listings that cannot be replayed. Up and Down move in chronological order.",
+      "verification": "The refinement browser check measures details spacing and scrollbar visibility. Run node search-workflow-experiment/interaction-refinement/check-connected.mjs to check the current programme position and movement to an earlier listing.",
+      "appliesTo": "Facts and schedules in the details preview",
+      "source": "search-workflow-experiment/interaction-refinement/programme-details.tsx",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Browser visual and interaction assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-refinement.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run during details review.",
+        "integrationSource": "search-workflow-experiment/interaction-refinement/check-refinement.mjs"
+      },
+      "artifacts": [
+        {"path": "search-workflow-experiment/interaction-refinement/captures/refinement-browser.json", "label": "Settings, shelves, and details checks"},
+        {"path": "search-workflow-experiment/interaction-refinement/captures/connected-after.json", "label": "Connected guide and recording browser checks"}
+      ]
+    },
+    {
+      "id": "ui.toast-undo",
+      "title": "Use the default Liquid Glass toast and limit Undo to reversible actions",
+      "category": "Frontend",
+      "explanation": "Use the top-right Liquid Glass stack. Offer Undo for reversible changes outside TV mode.",
+      "verification": "Chromium checks top-right placement and dismissal in the app and player, favorite reversal and the absence of Undo in TV mode.",
+      "appliesTo": "Notifications in the interaction preview",
+      "source": "search-workflow-experiment/interaction-refinement/entry.tsx",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Browser interaction assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-player.mjs && node search-workflow-experiment/interaction-refinement/check-refinement.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run during interaction review.",
+        "integrationSource": "search-workflow-experiment/interaction-refinement/check-refinement.mjs"
+      },
+      "artifacts": [
+        {"path": "search-workflow-experiment/interaction-refinement/captures/refinement-browser.json", "label": "Notification and interaction results"},
+        {"path": "search-workflow-experiment/interaction-refinement/captures/player-browser.json", "label": "Player notification results"}
+      ]
+    },
+    {
+      "id": "ui.details-favorite-actions",
+      "title": "Name favorite targets only when a title offers multiple targets",
+      "category": "Frontend",
+      "explanation": "Use Add to favorites and Remove from favorites for a single target. Name each target when viewers can save a program and channel or an episode and series separately.",
+      "verification": "Chromium checks film, live program and channel, and episode and series menu labels in the connected and local details previews.",
+      "appliesTo": "More actions on title details",
+      "source": "search-workflow-experiment/interaction-refinement/programme-details.tsx",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Browser interaction assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-connected.mjs && node search-workflow-experiment/interaction-refinement/check-details.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run during connected details review.",
+        "integrationSource": "search-workflow-experiment/interaction-refinement/check-connected.mjs"
+      },
+      "artifacts": [
+        {"path": "search-workflow-experiment/interaction-refinement/captures/connected-after.json", "label": "Film and live program favorite actions"},
+        {"path": "search-workflow-experiment/interaction-refinement/captures/details-browser.json", "label": "Episode and series favorite actions"}
+      ]
+    },
+    {
+      "id": "ui.home-tab-motion",
+      "title": "Keep the Home selected tab aligned while it moves",
+      "category": "Frontend",
+      "explanation": "Slide and stretch the selected tab indicator along the horizontal axis. Respect reduced motion.",
+      "verification": "Chromium compares the indicator’s top and bottom against the selected option during a click or tap, then checks alignment after it settles.",
+      "appliesTo": "The five Home catalogue tabs",
+      "source": "search-workflow-experiment/interaction-refinement/interaction.css",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Browser geometry assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-home-tabs.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run during Home tab interaction review.",
+        "integrationSource": "search-workflow-experiment/interaction-refinement/check-home-tabs.mjs"
+      },
+      "artifacts": [{"path": "search-workflow-experiment/interaction-refinement/captures/home-tabs-after.json", "label": "Home tab alignment results"}]
+    },
+    {
+      "id": "ui.full-width-neutral-glass",
+      "title": "Use full-width content and neutral Liquid Glass",
+      "category": "Frontend",
+      "explanation": "Use the full page width, an overlay rail on larger screens, and a full-width dock on phones. Use blue Liquid Glass for playback actions and neutral glass for the other controls.",
+      "verification": "Chromium checks the hero bounds and wordmark, rail backdrop and focus restoration, the phone dock, background and clear glass buttons.",
+      "appliesTo": "All destinations in the interaction preview",
+      "source": "search-workflow-experiment/interaction-refinement/interaction.css",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Browser layout and style assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run during UI interaction review.",
+        "integrationSource": "search-workflow-experiment/interaction-refinement/check.mjs"
+      },
+      "artifacts": [{"path": "search-workflow-experiment/interaction-refinement/captures/browser.json", "label": "Full-width and neutral glass results"}]
+    },
+    {
+      "id": "ui.connected-catalogue-states",
+      "title": "Keep the connected catalogue readable while loading or empty",
+      "category": "Frontend",
+      "explanation": "Show shared skeletons while content is loading and pause their animation for reduced motion. Render the empty state after loading ends. Show source metadata when available and use the shared toast for playback failures.",
+      "verification": "The connected-fixture check covers delayed loading, skeleton motion, the empty tab, subtitle languages, hero spacing, wordmark and date alignment, Live badges, long titles, and live progress.",
+      "appliesTo": "Home, Search, TV Guide, You, and title details in the interaction preview",
+      "source": "search-workflow-experiment/interaction-refinement/entry.tsx",
+      "enforcer": {
+        "tool": "Chromium and Playwright",
+        "kind": "Connected-fixture browser assertions",
+        "command": "node search-workflow-experiment/interaction-refinement/check-connected.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run during connected catalogue and empty-state review.",
+        "integrationSource": "search-workflow-experiment/interaction-refinement/check-connected.mjs"
+      },
+      "artifacts": [
+        {"path": "search-workflow-experiment/interaction-refinement/captures/connected-after.json", "label": "Connected catalogue browser results"}
+      ]
+    },
+    {
+      "id": "guide.channel-number-oracle",
+      "title": "Resolve guide channel numbers exactly",
+      "category": "Frontend",
+      "explanation": "Compare generated numeric channel lookups with an independent model and reject prefix matches.",
+      "verification": "TanStack Oracles checks generated input histories and a calibrated wrong outcome.",
+      "appliesTo": "Immerse guide channel-number resolver",
+      "source": "verification/assurance/guide-channel-number.test.mjs",
+      "enforcer": {
+        "tool": "TanStack Oracles and Vitest",
+        "kind": "Oracle properties",
+        "command": "npm --prefix verification/assurance run verify:guide",
+        "integration": "Opt-in Immerse assurance",
+        "trigger": "Run for changes to guide channel-number handling."
+      }
+    },
+    {
+      "id": "catalogue.integrated-sources-first",
+      "title": "Use integrated catalogue data before running enrichment",
+      "category": "Catalogue",
+      "explanation": "Use Dispatcharr and other integrated sources for verified channel identities, logos, listings, replay information and VOD metadata. Queue only missing, stale or unverified fields that those integrations cannot supply with the required accuracy and freshness.",
+      "verification": "Compare stored and exported source data against the same channel, programme and VOD edition. Check that complete records avoid redundant lookups, gaps still reach the fallback, and failed refreshes preserve the last valid data.",
+      "appliesTo": "Immerse Live TV, Catch-up and VOD imports and processing jobs",
+      "source": "search-workflow-experiment/interaction-refinement/iptv-catalogue-processing.sh",
+      "enforcer": {
+        "tool": "Integration review",
+        "kind": "Field coverage and fallback review",
+        "integration": "Immerse catalogue integration review",
+        "trigger": "Run before changing which integration owns a field or when a batch job fetches it."
+      }
+    },
+    {
+      "id": "guide.connected-lineup",
+      "title": "Keep numbered channels when a source is missing",
+      "category": "Frontend",
+      "explanation": "Preserve configured Dispatcharr numbers and assign stable genre-based numbers to the other streams. Keep each copy addressable by number. Keep an assigned number visible as unavailable until a matching stream returns.",
+      "verification": "A synthetic snapshot removes and restores a stream. Python checks unique persistent assignments and genre bands. Browser checks verify the retained number, unavailable state and exact search.",
+      "appliesTo": "Connected Immerse TV Guide and numbered search",
+      "source": "search-workflow-experiment/interaction-refinement/check-stream-metadata.py",
+      "enforcer": {
+        "tool": "Python and Playwright",
+        "kind": "Catalogue and browser regression",
+        "command": "python search-workflow-experiment/interaction-refinement/check-iptv-metadata.py && python search-workflow-experiment/interaction-refinement/check-stream-metadata.py && node search-workflow-experiment/interaction-refinement/check-channel-lineup.mjs",
+        "integration": "Local preview checks",
+        "trigger": "Run after changing lineup import, availability or channel lookup."
+      }
+    },
+    {
+      "id": "playback.spock-handoff",
+      "title": "Keep the latest playback request in control",
+      "category": "Frontend",
+      "explanation": "A stale completion and a completion after Back cannot take over the current player.",
+      "verification": "Spock explores the bounded model, shows an expected failing model, checks a trace from the real controller, and rejects an altered trace.",
+      "appliesTo": "Immerse playback handoff",
+      "source": "verification/assurance/spec/playback-handoff.spock",
+      "enforcer": {
+        "tool": "Spock 0.16.0",
+        "kind": "Model and trace conformance",
+        "command": "npm --prefix verification/assurance run verify:playback",
+        "integration": "Opt-in Immerse assurance",
+        "trigger": "Run for changes to playback request ordering or cancellation."
+      },
+      "artifacts": [
+        {
+          "path": "evidence/assurance/spock-conformance.jsonl",
+          "label": "Playback trace conformance"
+        },
+        {
+          "path": "evidence/assurance/spock-control.jsonl",
+          "label": "Rejected stale completion trace"
+        }
+      ]
+    }
+  ]
+}

@@ -13,36 +13,39 @@ jobs:
   verify:
     name: Playback contract, Effect UI and review evidence
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: npm ci --ignore-scripts
-      - run: npm run verify
-      - name: Summarize verification and diff
-        if: ${{ !cancelled() }}
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: |
+          if [ -z "$IMMERSE_BASE_SHA" ] && [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            export IMMERSE_BASE_SHA="$(git rev-parse HEAD^)"
+          fi
+          npm run verify:ci
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          IMMERSE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+      - name: Publish review summary
+        if: always()
         run: |
-          mkdir -p evidence
-          if test -f evidence/summary.md; then
-            cat evidence/summary.md >> "$GITHUB_STEP_SUMMARY"
-          fi
-          if test -n "$BASE_SHA" && test -n "$HEAD_SHA"; then
-            git diff --stat "$BASE_SHA...$HEAD_SHA" > evidence/file-changes.txt
-            printf '\n## Changed files\n\n```text\n' >> "$GITHUB_STEP_SUMMARY"
-            cat evidence/file-changes.txt >> "$GITHUB_STEP_SUMMARY"
-            printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
-          fi
+          if test -f evidence/summary.md; then cat evidence/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
       - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
+        if: always()
         with:
-          name: verification-evidence
-          path: evidence/
+          name: verification-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            evidence/review.html
+            evidence/summary.md
+            evidence/exact.json
+            evidence/handoff-checks.json
+            evidence/frosted-details/
+            evidence/interactions/
           retention-days: 14
+          if-no-files-found: error
