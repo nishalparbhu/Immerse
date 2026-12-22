@@ -1,3 +1,4 @@
+import {draft} from './pull-request.mjs'
 import {execFileSync} from 'node:child_process'
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim()
 const base=process.argv[2]??'codex/immerse-development'
@@ -19,4 +20,10 @@ execFileSync(process.execPath,['verification/workflow/ci.mjs'],{stdio:'inherit',
 check()
 git('push','--set-upstream','origin',branch+':refs/heads/'+branch)
 console.log('Published',branch,head,'for draft PR into',base)
-console.log(repo+'/compare/'+base+'...'+branch+'?expand=1')
+try{
+ console.log('Pull request:',await draft({branch,base,head,comparison}))
+}catch(error){
+ console.error('Branch pushed. PR needs attention.',error.message)
+ console.error(repo+'/compare/'+base+'...'+branch+'?expand=1')
+ process.exitCode=1
+}

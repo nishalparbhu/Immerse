@@ -35,6 +35,7 @@ function outcome(row){
  if(row.state==='Blocked'&&!last)return row.note||'Stopped before verification. This older record did not save a reason.'
  if(row.state==='Blocked')return last.failure||'Verification could not establish a pass.'
  if(row.state==='Passed'&&row.attempts.some(a=>a.blocked)){
+  if(row.kind==='control')return 'Synthetic control passed after correction.'
    return row.continued&&row.attempts[0].sha256!==last.sha256?(row.initial===last.sha256?'Automatic repair passed. The original snapshot was restored.':'Automatic repair passed on changed code.'):'Passed on retry.'
  }
  if(row.state==='Passed')return 'All required checks passed for this snapshot.'
@@ -47,7 +48,7 @@ function details(a,i,attempts){
  '<p>'+(a.blocked?'Handoff blocked · ':a.repair?'Repair attempt · ':'')+value(a.direct)+(a.direct===1?' file':' files')+' changed since start · '+value(a.indirect)+' consumers</p>'+
  finding(a,a.blocked&&attempts.at(-1).status==='Passed')+
  (a.observations?.length?'<details><summary>Behavior observations</summary><ul>'+a.observations.map(o=>'<li>'+e(o.label)+' · '+e(o.value)+' · expected '+e(o.want)+' · '+tag(o.passed?'Passed':'Failed')+'</li>').join('')+'</ul></details>':'')+
- '<code>'+value(a.sha256)+'</code><div style="overflow:auto"><table style="width:100%;text-align:left;line-height:1.8"><thead><tr><th>Check</th><th>Result</th><th>Reason</th><th>Time</th></tr></thead><tbody>'+checks+'</tbody></table></div>'+
+ (a.revision?'<p>Commit <code>'+e(a.revision)+'</code></p>':'')+'<code>'+value(a.sha256)+'</code><div style="overflow:auto"><table style="width:100%;text-align:left;line-height:1.8"><thead><tr><th>Check</th><th>Result</th><th>Reason</th><th>Time</th></tr></thead><tbody>'+checks+'</tbody></table></div>'+
  '<details><summary>'+a.skipped.length+' skipped</summary><ul>'+skips+'</ul></details></section>'
 }
 function task(row,rows){

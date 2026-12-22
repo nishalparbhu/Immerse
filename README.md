@@ -13,7 +13,7 @@ Use Node 24 and Git. Run `npm ci --ignore-scripts`, `npx playwright install chro
 | Edits | Trusted Codex hooks or `npm run verify` | Fast feedback |
 | Handoff | Stop hook or `npm run verify:handoff` before committing | Changed behaviour checks and evidence |
 | Local history | `npm run lab` | [Workflow Lab](http://127.0.0.1:43266/tasks) |
-| Publication | `npm run publish:task` on a clean, reviewed task branch | Verify against the development base and push the task branch |
-| Review | Open a draft PR against the same base | GitHub Actions runs `npm run verify:ci` and attaches a report for that commit |
+| Publication | `npm run publish:task` on a clean, reviewed task branch | Verify, push and open or reuse a draft PR with Git's GitHub credentials |
+| Review | Inspect the PR on GitHub | GitHub Actions runs `npm run verify:ci` and attaches a report for that commit |
 
 After integration use `npm run publish:task -- main`. Review hooks for each new trusted checkout. Local results cannot approve a merge. Live services and physical devices require independent checks.

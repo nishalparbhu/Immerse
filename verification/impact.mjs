@@ -96,6 +96,7 @@ export function plan(now) {
   const selection=select(changes(now),now.files);
   if (process.env.CI==='true' && process.env.IMMERSE_BASE_SHA) {
     selection.suites=['catalogue','navigation','player'];
+    selection.baseRevision=process.env.IMMERSE_BASE_SHA;
     selection.reviewOnly=[...selection.unknown,...selection.protectedFiles];
     if(selection.reviewOnly.length)selection.reviews.push('Manual review required for changes outside automatic scope');
   }

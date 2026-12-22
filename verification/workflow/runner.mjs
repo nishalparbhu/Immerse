@@ -90,6 +90,7 @@ export function submit(row,phase='handoff'){
     if(base.sha256!==row.initial||base.sha256!==hash(JSON.stringify([base.revision,base.files])))throw Error('Stale baseline')
     const start=snapshot()
     attempt.sha256=start.sha256
+    attempt.revision=start.revision
     const selection=select(changed(base,start),start.files)
     attempt.files=selection.changed
     attempt.reviews=selection.reviews
@@ -219,7 +220,7 @@ export function hook(event){
       current=start('Prompt')
     }
     recordEvent(current,event)
-    return {hookSpecificOutput:{hookEventName,additionalContext:context(event.prompt??'').slice(0,3000)+'\nWorkflow Lab checks this handoff. Leave acceptance and policy unchanged. For implementation work, start a task/<slug> branch from a clean development base or detached worktree unless already on a task branch. Preserve pending work. For authorized PR delivery, review and commit only the requested files, run npm run publish:task and open or update the draft GitHub PR using the reported base. Never merge automatically.'}}
+    return {hookSpecificOutput:{hookEventName,additionalContext:context(event.prompt??'').slice(0,3000)+'\nWorkflow Lab checks this handoff. Leave acceptance and policy unchanged. For implementation work, start a task/<slug> branch from a clean development base or detached worktree unless already on a task branch. Preserve pending work. For authorized PR delivery, review and commit only the requested files, run npm run publish:task to push and open or update the GitHub draft PR, then report its URL and checks. Never merge automatically.'}}
   }
   if(!['PostToolUse','Stop'].includes(hookEventName))throw Error('Unknown hook')
   if(needsCheckpoint(current,event.turn_id&&hash(event.turn_id))){
